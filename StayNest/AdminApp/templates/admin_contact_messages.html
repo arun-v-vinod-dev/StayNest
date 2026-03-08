@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+{% extends 'Dashboard.html' %}
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin|Enquiry messages</title>
+</head>
+<body>
+    <div class="container mt-4">
+        <h4>Contact Messages</h4>
+        <p>Unread Messages:
+            <span class="badge bg-danger">
+                {{ unread_count }}
+            </span>
+        </p>
+        <div class="card shadow-sm">
+            <div class="card-body">
+                {% for msg in messages %}
+                <div class="border-bottom py-3">
+                    <div class="d-flex justify-content-between">
+                        <strong>{{ msg.name }}</strong>
+                        <small class="text-muted">
+                            {{ msg.created_at }}
+                        </small>
+                    </div>
+                    <p class="mb-1">
+                        <strong>Email:</strong> {{ msg.email }}
+                    </p>
+                    <p class="mb-1">
+                        <strong>Subject:</strong> {{ msg.subject }}
+                    </p>
+                    <p>{{ msg.message }}</p>
+                    {% if not msg.is_read %}
+                        <span class="badge bg-warning text-dark">
+                            New
+                        </span>
+                        <form method="post" action="{% url 'mark_message_read' msg.id %}" class="mt-4">
+                            {% csrf_token %}
+                            <button class="btn btn-sm btn-primary">
+                                Mark as Read
+                            </button>
+                        </form>
+                    {% else %}
+                        <span class="badge bg-success">
+                            Read
+                        </span>
+                    {% endif %}
+                </div>
+
+                {% empty %}
+                    <p>No messages yet.</p>
+                {% endfor %}
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>
+{% endblock %}

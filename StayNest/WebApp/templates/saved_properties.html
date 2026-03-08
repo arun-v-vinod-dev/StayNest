@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+{% extends "customer_dashboard.html" %}
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>saved-property|StayNest</title>
+</head>
+<body>
+<div class="container mt-5">
+    <h3 class="mb-4">Saved Properties</h3>
+
+    <div class="row">
+        {% for item in saved_list %}
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm rounded-4 overflow-hidden">
+
+                {% if item.property.images.first %}
+                    <img src="{{ item.property.images.first.image.url }}"
+                         class="card-img-top"
+                         style="height:200px; object-fit:cover;">
+                {% endif %}
+
+                <div class="card-body">
+                    <h6>{{ item.property.property_name }}</h6>
+                    <p class="text-muted small">
+                        {{ item.property.location }}
+                    </p>
+
+                    <a href="{% url 'save_property' item.property.id %}"
+                       class="btn btn-sm btn-danger">
+                       Remove
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+            <p class="text-muted">No saved properties yet.</p>
+        {% endfor %}
+    </div>
+</div>
+</body>
+</html>
+{% endblock %}

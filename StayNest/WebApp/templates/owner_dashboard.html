@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Owner Dashboard | StayNest</title>
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        body {
+            background: #f4f6fa;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .sidebar {
+            height: 100vh;
+            background: #00204a;
+            color: white;
+            padding: 25px 20px;
+            position: fixed;
+            width: 250px;
+        }
+
+        .sidebar h4 {
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+
+        .sidebar a {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            border-radius: 10px;
+            transition: 0.3s;
+            margin-bottom: 10px;
+        }
+
+        .sidebar a i {
+            margin-right: 12px;
+            font-size: 16px;
+        }
+
+        .sidebar a:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateX(5px);
+        }
+
+        .main-content {
+            margin-left: 270px;
+            padding: 30px;
+        }
+
+        .dashboard-title {
+            color: #00204a;
+            font-weight: 600;
+        }
+
+        .stat-card {
+            border: none;
+            border-radius: 15px;
+            transition: 0.3s ease;
+            background: white;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 35px rgba(67, 94, 190, 0.25);
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #00204a;
+            color: white;
+            font-size: 18px;
+        }
+
+        .quick-action {
+            background-color: #d1d5db;
+            color: #0f172a;
+            border-radius: 12px;
+            border-color: #d1d5db;
+            padding: 15px;
+            transition: 0.3s;
+            text-decoration: none;
+            display: block;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .quick-action i {
+            margin-right: 8px;
+        }
+
+        .quick-action:hover {
+            background-color: #00204a;
+            border-color: #00204a;
+            transform: scale(1.03);
+            color: #f8fafc;
+        }
+
+        .recent-card {
+            border-radius: 15px;
+        }
+
+        .edit-btn {
+            background-color: #d1d5db;
+            color: #0f172a;
+            border-radius: 18px;
+            padding-left: 15px;
+            padding-right: 15px;
+            border-color: #0f172a;
+        }
+
+        .edit-btn:hover {
+            background-color: #00204a;
+            border-color: #f8fafc;
+            transform: scale(1.03);
+            color: #f8fafc;
+        }
+    </style>
+</head>
+
+<body>
+{% if new_enquiry %}
+<div class="alert alert-info alert-dismissible fade show shadow-sm" role="alert">
+    <strong>New Enquiry!</strong>
+    {{ new_enquiry.user.Username }} sent enquiry for
+    <strong>{{ new_enquiry.property.property_name }}</strong>.
+    <a href="{% url 'owner_enquiries' %}" class="ms-2 text-decoration-underline">
+        View Now
+    </a>
+    <button type="button"
+            class="btn-close"
+            data-bs-dismiss="alert"></button>
+</div>
+{% endif %}
+<!-- ===== Sidebar ===== -->
+<div class="sidebar">
+    <h4><i class="fa-solid fa-house-chimney"></i> StayNest</h4>
+
+    <a href="{% url 'dashboard' %}">
+        <i class="fa-solid fa-gauge"></i> Dashboard
+    </a>
+    {% if request.session.Role == "owner" %}
+    <a href="{% url 'home' %}">
+        <i class="fa-solid fa-house-chimney"></i> Home
+    </a>
+    {% endif %}
+    {% if is_approved and request.session.Role == "owner" %}
+    <a href="{% url 'add_property' %}">
+        <i class="fa-solid fa-plus"></i> Add Property
+    </a>
+
+    {% endif %}
+
+<!--    <a href="{% url 'my_properties' %}">-->
+<!--        <i class="fa-solid fa-building"></i> My Properties-->
+<!--    </a>-->
+    {% if request.session.Role == "owner" %}
+    <a href="{% url 'property_booked' %}">
+        <i class="fa-solid fa-calendar-check"></i> Booked Details
+    </a>
+    <a href="{% url 'owner_enquiries' %}">
+        <i class="fa-solid fa-chart-line"></i> Enquiries
+    </a>
+    {% endif %}
+    <a href="{% url 'my_bookings' %}"><i class="fa-solid fa-calendar-check"></i> My Bookings</a>
+<!--    <a href="{% url 'display_saved_properties' %}"><i class="fa-solid fa-heart"></i> Saved Properties</a>-->
+
+    <a href="{% url 'user_logout' %}">
+        <i class="fa-solid fa-right-from-bracket"></i> Logout
+    </a>
+</div>
+
+<!-- ===== Main Content ===== -->
+
+<div class="main-content">
+    {% block content %}
+    {% if request.session.Username %}
+    <h3 class="dashboard-title mb-4">
+        <i class="fa-solid fa-user-tie"></i> Hello {{ request.session.Username }}
+    </h3>
+    {% endif %}
+
+    <!-- STATS -->
+    <div class="row g-4 mb-4">
+
+        <div class="col-md-3">
+            <div class="card stat-card p-3">
+                <div class="d-flex align-items-center">
+                    <div class="stat-icon me-3">
+                        <i class="fa-solid fa-building"></i>
+                    </div>
+                    <div>
+                        <h6 class="mb-0">Total Properties</h6>
+                        <h4 class="fw-bold">{{ total_properties }}</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card stat-card p-3">
+                <div class="d-flex align-items-center">
+                    <div class="stat-icon me-3">
+                        <i class="fa-solid fa-indian-rupee-sign"></i>
+                    </div>
+                    <div>
+                        <h6 class="mb-0">Revenue</h6>
+                        <h4 class="fw-bold">₹ {{ total_revenue }}</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card stat-card p-3">
+                <div class="d-flex align-items-center">
+                    <div class="stat-icon me-3">
+                        <i class="fa-solid fa-calendar-check"></i>
+                    </div>
+                    <div>
+                        <h6 class="mb-0">Bookings</h6>
+                        <h4 class="fw-bold">{{ total_bookings }}</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card stat-card p-3">
+                <div class="d-flex align-items-center">
+                    <div class="stat-icon me-3">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <div>
+                        <h6 class="mb-0">Available</h6>
+                        <h4 class="fw-bold">{{ available_properties }}</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- QUICK ACTIONS -->
+    <div class="row mb-4 d-flex justify-content-center">
+        {% if is_approved %}
+        <div class="col-md-4">
+            <a href="{% url 'add_property' %}" class="quick-action">
+                <i class="fa-solid fa-plus"></i> Add New Property
+            </a>
+        </div>
+        {% endif %}
+<!--        <div class="col-md-4">-->
+<!--            <a href="{% url 'my_properties' %}" class="quick-action">-->
+<!--                <i class="fa-solid fa-building"></i> View My Properties-->
+<!--            </a>-->
+<!--        </div>-->
+        <div class="col-md-4">
+            <a href="{% url 'owner_enquiries' %}" class="quick-action">
+                <i class="fa-solid fa-chart-pie"></i> View Enquiries
+            </a>
+        </div>
+    </div>
+
+    <!--  properties  -->
+
+    <div class="mt-5">
+        {% if is_approved %}
+        <h4 class="dashboard-title mb-3 mt-5 pt-5">
+            Uploaded Properties
+        </h4>
+
+        <div class="row">
+
+            {% for property in recent_properties %}
+            <div class="col-md-3 mb-4">
+                <div class="card property-card shadow-sm">
+                    {% if property.images.first %}
+                        <img src="{{ property.images.first.image.url }}" class="card-img-top">
+                    {% else %}
+                        <img src="https://via.placeholder.com/400x250" class="card-img-top">
+                    {% endif %}
+                    <div class="card-body">
+                        <h6 class="fw-bold mb-1">
+                            {{ property.property_name }}
+                        </h6>
+                        <p class="text-muted small mb-1">
+                            <i class="fa-solid fa-location-dot"></i>
+                            {{ property.location|truncatechars:25 }}
+                        </p>
+                        <p class="fw-bold mb-2" style="color:#00204a;">
+                            ₹ {{ property.price_per_day }} / day
+                        </p>
+                        <!-- STATUS BADGE -->
+                        {% if property.is_available %}
+                            <span class="badge bg-success mb-2">Available</span>
+                        {% else %}
+                            <span class="badge bg-danger mb-2">Not Available</span>
+                        {% endif %}
+                        <div class="d-flex justify-content-between align-items-center">
+                            <a href="{% url 'edit_property' property.id %}"
+                               class="btn btn-sm edit-btn">
+                                <i class="fa-solid fa-pen"></i>
+                            </a>
+                            <!-- TOGGLE BUTTON -->
+                            <form method="post"
+                                  action="{% url 'property_status_available' property.id %}">
+                                {% csrf_token %}
+                                <button type="submit"
+                                        class="btn btn-sm {% if property.is_available %}btn-success{% else %}btn-danger{% endif %}">
+                                    {% if property.is_available %}
+                                        Mark Unavailable
+                                    {% else %}
+                                        Mark Available
+                                    {% endif %}
+                                </button>
+                            </form>
+                            <a href="{% url 'delete_property' property.id %}"
+                               class="btn btn-sm btn-outline-danger">
+                                <i class="fa-solid fa-trash"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12">
+                <div class="alert alert-light text-center">
+                    No properties uploaded yet.
+                </div>
+            </div>
+            {% endfor %}
+
+        </div>
+        {% endif %}
+        {% endblock %}
+    </div>
+</div>
+
+</body>
+</html>

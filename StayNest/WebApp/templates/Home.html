@@ -1,0 +1,1551 @@
+
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Index - HomeSpace Bootstrap Template</title>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+
+  <!-- Favicons -->
+  <link href="{% static 'home_page/img/favicon.png' %}" rel="icon">
+  <link href="{% static 'home_page/img/apple-touch-icon.png' %}" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="{% static 'home_page/vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'home_page/vendor/bootstrap-icons/bootstrap-icons.css' %}" rel="stylesheet">
+  <link href="{% static 'home_page/vendor/aos/aos.css' %}" rel="stylesheet">
+  <link href="{% static 'home_page/vendor/swiper/swiper-bundle.min.css' %}" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="{% static 'home_page/css/main.css' %}" rel="stylesheet">
+
+  <!-- =======================================================
+  * Template Name: HomeSpace
+  * Template URL: https://bootstrapmade.com/homespace-bootstrap-real-estate-template/
+  * Updated: Jul 05 2025 with Bootstrap v5.3.7
+  * Author: BootstrapMade.com
+  * License: https://bootstrapmade.com/license/
+  ======================================================== -->
+{#    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />#}
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="{% static 'web/css/bootstrap.min.css' %}">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+
+    <!-- Swiper -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css">
+
+    <!-- Flatpickr -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+      <style>
+
+          body {
+          font-family: 'Inter', sans-serif;
+          color: #111827;
+        }
+
+        h1, h2, h3, h4, h5, .heading, .logo {
+          font-family: 'Poppins', sans-serif;
+          font-weight: 600;
+        }
+
+        .menu-bg-wrap {
+          background: linear-gradient(180deg, #0F172A, #020617) !important;
+          {#  background-color: #0F172A !important;#}
+          border-radius: 10px;
+        }
+        .site-nav .logo {
+          color: #f1f5f9 !important;
+          font-weight: 600;
+        }
+
+        .site-menu li a {
+          color: #d1d5db !important;
+        }
+
+        .site-menu li a:hover,
+        .site-menu li.active a {
+          color: #f8fafc !important;
+        }
+
+        .btn, .btn-outline-custom {
+          background-color: #e5e7eb !important;
+          border-color: #e5e7eb !important;
+          color: #111827 !important;
+          font-weight: 600;
+        }
+
+        .btn:hover,
+        .btn-cta:hover, .btn-outline-custom:hover {
+          background-color: #00204a !important;
+          border-color: #00204a !important;
+          color: #f8fafc !important;
+        }
+
+        .menu-bg-wrap {
+          box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .site-nav {
+          position: absolute;
+          width: 100%;
+          top: 0;
+          left: 0;
+          z-index: 999;
+          transition: all 0.35s ease;
+        }
+
+        .site-nav .menu-bg-wrap {
+          transition: all 0.35s ease;
+        }
+
+        .site-nav.sticky {
+          position: fixed;
+          top: 0;
+          left: 0;
+          padding: 0 !important;
+          width: 100%;
+          animation: slideDown 0.4s ease forwards;
+        }
+
+        .site-nav.sticky .container {
+          max-width: 100% !important;
+          padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+
+        .site-nav.sticky .menu-bg-wrap {
+          border-radius: 0 !important;
+          background: linear-gradient(90deg, #111827, #1f2933) !important;
+          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        @keyframes slideDown {
+          from {
+            transform: translateY(-100%);
+            opacity: 0;
+          }
+          to {
+            transform: translateY(0);
+            opacity: 1;
+          }
+        }
+
+        .site-menu li a {
+          position: relative;
+          transition: color 0.3s ease;
+        }
+
+        .site-menu li a::after {
+          content: "";
+          position: absolute;
+          left: 0;
+          bottom: -6px;
+          width: 0;
+          height: 2px;
+          background: #e5e7eb;
+          transition: width 0.3s ease;
+        }
+
+        .site-menu li a:hover::after {
+          width: 100%;
+        }
+
+        .site-menu {
+          list-style: none;
+          margin: 0;
+          padding: 0;
+        }
+
+        .site-menu > li {
+          position: relative;
+          display: inline-block;
+          margin-left: 22px;
+        }
+
+        .site-menu .dropdown {
+          position: absolute;
+          top: 120%;
+          right: 0;
+          background: #ffffff;
+          min-width: 200px;
+          border-radius: 12px;
+          box-shadow: 0 20px 40px rgba(0,0,0,.15);
+          padding: 10px 0;
+          opacity: 0;
+          visibility: hidden;
+          transform: translateY(10px);
+          transition: all .25s ease;
+          z-index: 9999;
+        }
+
+        .site-menu .dropdown li {
+          display: block;
+        }
+
+        .site-menu .dropdown li a {
+          display: block;
+          padding: 10px 18px;
+          color: #0f172a !important;
+          font-weight: 500;
+        }
+
+        .site-menu .dropdown li a:hover {
+          background: #f1f5f9;
+        }
+
+        .site-menu li.has-children:hover > .dropdown {
+          opacity: 1;
+          visibility: visible;
+          transform: translateY(0);
+        }
+
+        .site-menu .dropdown .has-children {
+          position: relative;
+        }
+
+        .site-menu .dropdown .has-children > .dropdown {
+          left: 100%;
+          top: 0;
+        }
+
+      .site-nav {
+          position: fixed !important;
+          top: 16px;
+          left: 0;
+          width: 100%;
+          z-index: 99999 !important;
+          pointer-events: auto;
+        }
+
+      .hero-wrapper {
+          padding-top: 120px;
+        }
+
+      .site-navigation {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          min-height: 64px;
+        }
+
+      .site-menu {
+          display: flex;
+          align-items: center;
+          gap: 28px;
+          margin: 0;
+          padding: 0;
+        }
+
+        .site-nav .logo {
+          display: flex;
+          align-items: center;
+          height: 100%;
+          font-size: 1.25rem;
+        }
+
+        .site-mobile-menu {
+          position: fixed;
+          inset: 0;
+          {#background: linear-gradient(180deg, #020617, #020617);#}
+          background-color: #FFFFFF;
+          z-index: 100000;
+
+          transform: translateX(100%);
+          transition: transform 0.35s ease;
+
+          visibility: hidden;
+          pointer-events: none;
+
+          padding: 20px;
+          overflow-y: auto;
+        }
+
+        .site-mobile-menu.active {
+          transform: translateX(0);
+          visibility: visible;
+          pointer-events: auto;
+        }
+
+        .site-mobile-menu-header {
+          display: flex;
+          justify-content: flex-end;
+          padding: 10px 0 20px;
+        }
+
+        .site-mobile-menu-close {
+          font-size: 28px;
+          {#color: #fff;#}
+          color: #0a3139;
+          cursor: pointer;
+        }
+
+        .site-mobile-menu-body .dropdown {
+          display: none;
+          padding-left: 16px;
+          margin-top: 8px;
+        }
+
+        .site-mobile-menu-body .has-children.open > .dropdown {
+          display: block;
+        }
+
+        @media (max-width: 991px) {
+
+          .site-menu {
+            display: none !important;
+          }
+
+          .site-menu-toggle {
+            display: inline-flex !important;
+            align-items: center;
+          }
+
+            .site-menu li.active > a {
+              color: #0a3139 !important;
+            }
+
+            .site-menu li.has-children > a {
+              color: #0a3139 !important;
+            }
+
+            .site-menu li > a {
+              color: #0a3139 !important;
+            }
+
+            .site-menu li.has-children:hover > a {
+              color: #0a3139 !important;
+            }
+
+            .site-menu li:hover > a {
+              color: #0a3139 !important;
+            }
+
+            .site-menu li.has-children:hover > a::after {
+              width: 0;
+            }
+
+            .site-menu li.has-children:hover > a {
+              color: #e11d48 !important;
+            }
+
+            .site-menu li:hover > a {
+              color: #e11d48 !important;
+            }
+
+            .site-navigation {
+              padding-left: 16px;
+              padding-right: 16px;
+            }
+
+            .site-nav .logo {
+              margin-right: 20px;
+            }
+
+            .site-menu-toggle {
+              margin-left: auto;
+              display: flex;
+              align-items: center;
+            }
+
+            .burger {
+              padding: 8px;
+              margin-left: 180px;
+            }
+
+
+        }
+
+        @media (min-width: 992px) {
+
+          .site-menu {
+            display: flex !important;
+          }
+
+          .site-menu-toggle {
+            display: none !important;
+          }
+
+
+        }
+
+          .site-menu-toggle {
+          font-size: 26px;
+          color: #f8fafc !important;
+        }
+
+        .site-mobile-menu .site-menu {
+          display: block !important;
+        }
+
+        .site-mobile-menu .site-menu > li {
+          display: block !important;
+          margin: 16px 0 !important;
+        }
+
+        .site-mobile-menu .site-menu a {
+          color: #0a3139 !important;
+          font-size: 20px;
+          font-weight: 500;
+          padding: 10px 0;
+          display: block;
+        }
+
+        .site-mobile-menu {
+          animation: slideIn .35s ease;
+        }
+
+        @keyframes slideIn {
+          from { transform: translateX(100%); }
+          to { transform: translateX(0); }
+        }
+
+        .hero-label, .section-label, .for-sale {
+            color: #0f172a !important;
+            border-color: #0f172a !important;
+            background-color: #d1d5db !important;
+        }
+
+        .field-icon, .achievement-number {
+            color: #0f172a !important;
+        }
+
+        .contact-agent-btn, .scroll-top {
+            color: #d1d5db !important;
+            background-color: #0f172a !important;
+        }
+
+        .experience-badge, .accent-background {
+            background: #0f172a !important;
+        }
+
+        .agent-photo {
+            border-color: #0f172a !important;
+        }
+
+        .bi-house-door, .bi-people, .bi-telephone {
+            color: #d1d5db !important;
+        }
+
+        .bi-geo-alt-fill, .bi-clock-fill, .bi-telephone-fill {
+            color: #0f172a !important;
+        }
+
+        .search-btn {
+            color: #0f172a !important;
+            border-color: #d1d5db  !important;
+            background-color: #d1d5db !important;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25) !important;
+        }
+
+        .search-btn:hover{
+          background-color: #00204a !important;
+          border-color: #00204a !important;
+          color: #f8fafc !important;
+        }
+
+        .property-price-main, .btn-primary-custom, .sidebar-btn {
+            color: #d1d5db !important;
+            background: #0f172a !important;
+        }
+
+        .btn-primary-custom:hover,
+        .property-price-main:hover,
+        .sidebar-btn:hover {
+            background: #d1d5db !important;
+            border-color: #d1d5db !important;
+            color: #0f172a !important;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25) !important;
+        }
+
+        .btn-cta {
+            color: #0f172a !important;
+            border-color: #0f172a !important;
+            background: #d1d5db !important;
+        }
+
+  </style>
+
+      <style>
+        .hero-section {
+          background: linear-gradient(135deg, #f8fafc, #eef2f7) !important;
+          min-height: 90vh !important;
+          display: flex !important;
+          align-items: center !important;
+        }
+
+        .hero-title {
+          font-size: 3rem !important;
+          font-weight: 700 !important;
+          line-height: 1.2 !important;
+        }
+
+        .text-highlight {
+          color: #00204a !important;
+        }
+
+        .hero-subtitle {
+          color: #64748b !important;
+          font-size: 1.05rem !important;
+        }
+
+        .hero-label {
+          background: #e6f0ff !important;
+          color: #00204a !important;
+          padding: 6px 14px !important;
+          border-radius: 50px !important;
+          font-size: 14px !important;
+        }
+
+        .search-box {
+          background: #ffffff !important;
+          padding: 20px !important;
+          border-radius: 20px !important;
+        }
+
+        .search-input {
+          border-radius: 12px !important;
+          height: 45px !important;
+        }
+
+        .btn-search, .btn-view-horizontal {
+          background-color: #00204a !important;
+          color: white !important;
+          height: 45px !important;
+          border-radius: 12px !important;
+          font-weight: 600 !important;
+        }
+
+        .btn-search:hover, .btn-view-horizontal:hover {
+          background-color: #001733 !important;
+          color: white !important;
+        }
+
+        .hero-stats h4 {
+          font-weight: 700 !important;
+          color: #00204a !important;
+        }
+
+        .hero-stats p {
+          font-size: 14px !important;
+          color: #64748b !important;
+        }
+
+        .section-label {
+            background: #e6f0ff !important;
+            color: #00204a !important;
+            padding: 6px 14px !important;
+            border-radius: 50px !important;
+            font-size: 14px !important;
+            font-weight: 600 !important;
+          }
+
+          .bi-house-check, .bi-emoji-smile, .bi-shield-lock {
+            color: #fff !important;
+          }
+
+          .btn-cta {
+            background: #00204a !important;
+            color: #fff !important;
+            padding: 10px 22px !important;
+            border-radius: 12px !important;
+            font-weight: 600 !important;
+            text-decoration: none !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            gap: 8px !important;
+          }
+
+          .btn-cta:hover {
+            background: #001733 !important;
+            color: #fff !important;
+          }
+
+      </style>
+
+      <style>
+        .testimonial-card {
+          border-radius: 16px !important;
+          padding: 25px !important;
+          background: #ffffff !important;
+          box-shadow: 0 8px 25px rgba(0,0,0,0.05) !important;
+          transition: 0.3s ease !important;
+        }
+
+        .testimonial-card:hover {
+          transform: translateY(-5px) !important;
+        }
+
+        .quote-icon {
+          font-size: 22px !important;
+          color: #00204a !important;
+          margin-bottom: 10px !important;
+        }
+
+        .rating {
+          color: #ffc107 !important;
+          font-size: 14px !important;
+        }
+
+        .text-staynest {
+          color: #00204a !important;
+        }
+
+        .feature-card {
+          border-radius: 16px !important;
+          background: #ffffff !important;
+          transition: 0.3s ease !important;
+        }
+
+        .feature-card:hover {
+          transform: translateY(-5px) !important;
+        }
+
+        .feature-card .icon i {
+          font-size: 30px !important;
+          color: #00204a !important;
+        }
+      </style>
+
+</head>
+
+<body class="index-page">
+
+    <!-- MOBILE MENU -->
+    <div class="site-mobile-menu">
+      <div class="site-mobile-menu-header">
+        <span class="site-mobile-menu-close js-menu-close">
+          <i class="fa-solid fa-xmark"></i>
+        </span>
+      </div>
+      <div class="site-mobile-menu-body"></div>
+    </div>
+
+    <nav class="site-nav">
+      <div class="container">
+        <div class="menu-bg-wrap p-2 px-4">
+          <div class="site-navigation">
+            <a href="{% url 'home' %}" class="logo m-0 float-start">StayNest</a>
+
+            <ul
+              class="site-menu js-clone-nav"
+            >
+              <li class="active"><a href="{% url 'home' %}">Home</a></li>
+              <li class="has-children">
+                <a href="{% url 'all_properties' %}">Properties</a>
+                <ul class="dropdown">
+                  {% for i in category %}
+                  <li><a href="{% url 'filter_property' %}?property_type={{ i.Category }}" style="color: #00204a !important">{{ i.Category }}</a></li>
+                  {% endfor %}
+                </ul>
+              </li>
+<!--              <li><a href="services.html">Services</a></li>-->
+              <li><a href="{% url 'about_page' %}">About</a></li>
+              <li><a href="{% url 'contact_page' %}">Contact Us</a></li>
+                {% if request.session.Username %}
+                    <li class="has-children">
+                        <a href="#">{{ request.session.Username }}</a>
+                        <ul class="dropdown">
+                          <li><a href="{% url 'dashboard' %}" style="color: #00204a !important">My Account</a></li>
+                          <li><a href="{% url 'user_logout' %}" style="color: #00204a !important"> <i class="fa-solid fa-right-from-bracket"></i>  Logout</a></li>
+                        </ul>
+                      </li>
+                 {% else %}
+                     <li><a href="{% url 'signin_signup' %}">Login</a></li>
+                {% endif %}
+            </ul>
+
+            <a
+              href="#"
+              class="burger light me-auto float-end mt-1 site-menu-toggle js-menu-toggle d-inline-block d-lg-none"
+              data-toggle="collapse"
+              data-target="#main-navbar"
+            >
+              <i class="fa-solid fa-bars"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    {% block content %}
+    <main class="main">
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero section">
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="hero-wrapper">
+          <div class="row g-4">
+
+            <div class="container-fluid hero-section">
+              <div class="container">
+                <div class="row align-items-center">
+
+                  <!-- LEFT CONTENT -->
+                  <div class="col-lg-7">
+                    <div class="hero-content" data-aos="fade-up" data-aos-delay="100">
+                      <span class="hero-label mb-3 d-inline-block">
+                        <i class="bi bi-house-door-fill"></i> Welcome to StayNest
+                      </span>
+                      <h1 class="hero-title mb-3">
+                        Stay Anywhere. <br>
+                        <span class="text-highlight">Feel at Home.</span>
+                      </h1>
+                      <p class="hero-subtitle mb-4">
+                        Discover verified homes, apartments, and unique stays.
+                        Book securely, check availability instantly, and travel with confidence.
+                      </p>
+                      <!-- SEARCH BOX -->
+                      <div class="search-box shadow-lg" data-aos="fade-up" data-aos-delay="300">
+                        <form action="{% url 'filter_property' %}" method="get">
+                          <div class="row g-3 align-items-end">
+                            <!-- Location -->
+                            <div class="col-md-4">
+                              <label class="form-label small fw-bold">Location</label>
+                              <input type="text"
+                                     name="location"
+                                     class="form-control search-input"
+                                     placeholder="Where are you going?">
+                            </div>
+                            <!-- Checkin -->
+                            <div class="col-md-3">
+                              <label class="form-label small fw-bold">Check-in</label>
+                              <input type="date"
+                                     name="checkin"
+                                     class="form-control search-input">
+                            </div>
+                            <!-- Checkout -->
+                            <div class="col-md-3">
+                              <label class="form-label small fw-bold">Check-out</label>
+                              <input type="date"
+                                     name="checkout"
+                                     class="form-control search-input">
+                            </div>
+                            <!-- Button -->
+                            <div class="col-md-2">
+                              <button type="submit"
+                                      class="btn btn-search w-100">
+                                <i class="bi bi-search"></i>
+                              </button>
+                            </div>
+                          </div>
+                        </form>
+                      </div>
+
+                      <!-- STATS -->
+                      <div class="hero-stats mt-5">
+                        <div class="row text-center">
+
+                          <div class="col-4">
+                            <h4>1,200+</h4>
+                            <p>Verified Properties</p>
+                          </div>
+
+                          <div class="col-4">
+                            <h4>3,500+</h4>
+                            <p>Happy Guests</p>
+                          </div>
+
+                          <div class="col-4">
+                            <h4>98%</h4>
+                            <p>Booking Success</p>
+                          </div>
+
+                        </div>
+                      </div>
+
+                    </div>
+                  </div>
+
+                  <!-- RIGHT IMAGE -->
+                  <div class="col-lg-5">
+              <div class="hero-visual" data-aos="fade-left" data-aos-delay="400">
+                <div class="visual-container">
+                  <div class="featured-property">
+                    <img src="{% static 'home_page/img/real-estate/property-exterior-8.webp' %}" alt="Featured Property" class="img-fluid">
+                    <div class="property-info">
+<!--                      <div class="property-price">$925,000</div>-->
+                      <div class="property-details">
+<!--                        <span><i class="bi bi-geo-alt"></i> Downtown District</span>-->
+<!--                        <span><i class="bi bi-house"></i> 4 Bed, 3 Bath</span>-->
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="overlay-images">
+                    <div class="overlay-img overlay-1">
+                      <img src="{% static 'home_page/img/real-estate/property-interior-4.webp' %}" alt="Interior View" class="img-fluid">
+                    </div>
+                    <div class="overlay-img overlay-2">
+                      <img src="{% static 'home_page/img/real-estate/property-exterior-2.webp' %}" alt="Exterior View" class="img-fluid">
+                    </div>
+                  </div>
+
+<!--                  <div class="agent-card">-->
+<!--                    <div class="agent-profile">-->
+<!--                      <img src="{% static 'home_page/img/real-estate/agent-7.webp' %}" alt="Agent Profile" class="agent-photo">-->
+<!--                      <div class="agent-info">-->
+<!--                        <h4>Michael Chen</h4>-->
+<!--                        <p>Senior Property Advisor</p>-->
+<!--                        <div class="agent-rating">-->
+<!--                          <div class="stars">-->
+<!--                            <i class="bi bi-star-fill"></i>-->
+<!--                            <i class="bi bi-star-fill"></i>-->
+<!--                            <i class="bi bi-star-fill"></i>-->
+<!--                            <i class="bi bi-star-fill"></i>-->
+<!--                            <i class="bi bi-star-fill"></i>-->
+<!--                          </div>-->
+<!--                          <span class="rating-text">5.0 (94 reviews)</span>-->
+<!--                        </div>-->
+<!--                      </div>-->
+<!--                    </div>-->
+<!--                    <button class="contact-agent-btn">-->
+<!--                      <i class="bi bi-chat-dots"></i>-->
+<!--                    </button>-->
+<!--                  </div>-->
+                </div>
+              </div>
+            </div>
+
+                </div>
+              </div>
+            </div><!-- End Hero Content -->
+
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+      <!-- /Hero Section -->
+
+    <!-- Home About Section -->
+    <section id="home-about" class="home-about section">
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row gy-5">
+
+          <div class="col-lg-5" data-aos="zoom-in" data-aos-delay="200">
+            <div class="image-gallery">
+              <div class="primary-image">
+                <img src="{% static 'home_page/img/real-estate/property-exterior-1.webp' %}" alt="Modern Property" class="img-fluid">
+<!--                <div class="experience-badge">-->
+<!--                  <div class="badge-content">-->
+<!--                    <div class="number"><span data-purecounter-start="0" data-purecounter-end="15" data-purecounter-duration="1" class="purecounter"></span>+</div>-->
+<!--                    <div class="text">Years<br>Experience</div>-->
+<!--                  </div>-->
+<!--                </div>-->
+              </div>
+              <div class="secondary-image">
+                <img src="{% static 'home_page/img/real-estate/property-interior-4.webp' %}" alt="Luxury Interior" class="img-fluid">
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-7" data-aos="fade-left" data-aos-delay="300">
+            <div class="content">
+              <div class="section-header">
+                <span class="section-label">About StayNest</span>
+                <h2>Your Trusted Platform for Comfortable & Secure Stays</h2>
+              </div>
+              <p>
+                StayNest connects travelers with verified hosts to provide safe,
+                affordable, and comfortable stays. Whether it's a weekend getaway,
+                business trip, or family vacation, we make booking simple and secure.
+              </p>
+              <div class="achievements-list">
+                <!-- VERIFIED PROPERTIES -->
+                <div class="achievement-item">
+                  <div class="achievement-icon contact-agent-btn">
+                    <i class="bi bi-house-check"></i>
+                  </div>
+                  <div class="achievement-content">
+                    <h4>
+                      <span data-purecounter-start="0"
+                            data-purecounter-end="1500"
+                            data-purecounter-duration="2"
+                            class="purecounter"></span>+
+                      Verified Properties
+                    </h4>
+                    <p>Carefully reviewed homes and apartments</p>
+                  </div>
+                </div>
+                <!-- HAPPY GUESTS -->
+                <div class="achievement-item">
+                  <div class="achievement-icon contact-agent-btn">
+                    <i class="bi bi-emoji-smile"></i>
+                  </div>
+                  <div class="achievement-content">
+                    <h4>
+                      <span data-purecounter-start="0"
+                            data-purecounter-end="98"
+                            data-purecounter-duration="1"
+                            class="purecounter"></span>%
+                      Guest Satisfaction
+                    </h4>
+                    <p>Trusted by thousands of happy travelers</p>
+                  </div>
+                </div>
+              </div>
+              <div class="action-section">
+                <a href="{% url 'all_properties' %}" class="btn-cta">
+                  <span>Explore Stays</span>
+                  <i class="bi bi-arrow-right"></i>
+                </a>
+                <div class="contact-info">
+                  <div class="contact-icon contact-agent-btn">
+                    <i class="bi bi-shield-lock"></i>
+                  </div>
+                  <div class="contact-details">
+                    <span>Secure Payments</span>
+                    <strong>Safe & Instant Booking</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+      <!-- /Home About Section -->
+
+    <!-- Featured Properties Section -->
+    <section id="featured-properties" class="featured-properties section">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Featured Properties</h2>
+        <p>Most Featured Properties in StayNest</p>
+      </div><!-- End Section Title -->
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row gy-5">
+
+          <div class="col-lg-8" data-aos="fade-up" data-aos-delay="200">
+
+            {% if featured_property %}
+            <div class="featured-property-main">
+
+              <div class="property-hero">
+
+                {% if featured_property.images.first %}
+                  <img src="{{ featured_property.images.first.image.url }}" class="img-fluid">
+                {% else %}
+                  <img src="https://via.placeholder.com/800x500" class="img-fluid">
+                {% endif %}
+
+                <div class="property-overlay">
+<!--                  <div class="property-badge-main premium">Featured Stay</div>-->
+
+                  <div class="property-stats">
+                    <div class="stat-item">
+                      <i class="bi bi-house-door"></i>
+                      <span>{{ featured_property.rooms|default:"-" }} Rooms</span>
+                    </div>
+
+                    <div class="stat-item">
+                      <i class="bi bi-people"></i>
+                      <span>{{ featured_property.guest|default:"-" }} Guests</span>
+                    </div>
+
+                    <div class="stat-item">
+                      <i class="bi bi-arrows-move"></i>
+                      <span>{{ featured_property.warehouse_area|default:"-" }} sq ft</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="property-hero-content">
+                <div class="property-header">
+                  <div class="property-info">
+                    <h2>
+                      <a href="{% url 'single_property' featured_property.id %}">
+                        {{ featured_property.property_name }}
+                      </a>
+                    </h2>
+
+                    <div class="property-address">
+                      <i class="bi bi-geo-alt-fill"></i>
+                      {{ featured_property.location }}
+                    </div>
+                  </div>
+
+                  <div class="property-price-main">
+                    ₹ {{ featured_property.price_per_day }} / day
+                  </div>
+                </div>
+
+                <p class="property-description">
+                  {{ featured_property.description|truncatechars:150 }}
+                </p>
+
+                <div class="property-actions-main">
+                  <a href="{% url 'single_property' featured_property.id %}" class="btn-primary-custom">
+                    Book Now
+                  </a>
+
+                  <a href="{% url 'single_property' featured_property.id %}" class="btn-outline-custom">
+                    View Details
+                  </a>
+                </div>
+              </div>
+
+            </div>
+            {% endif %}
+
+          </div>
+
+          <div class="col-lg-4" data-aos="fade-up" data-aos-delay="400">
+            <div class="properties-sidebar">
+
+              {% for property in sidebar_properties %}
+              <div class="sidebar-property-card">
+
+                <div class="sidebar-property-image">
+                  {% if property.images.first %}
+                    <img src="{{ property.images.first.image.url }}" class="img-fluid">
+                  {% else %}
+                    <img src="https://via.placeholder.com/400x250" class="img-fluid">
+                  {% endif %}
+                </div>
+
+                <div class="sidebar-property-content">
+                  <h4>
+                    <a href="{% url 'single_property' property.id %}">
+                      {{ property.property_name }}
+                    </a>
+                  </h4>
+
+                  <div class="sidebar-location">
+                    <i class="bi bi-geo-alt"></i>
+                    {{ property.location|truncatechars:30 }}
+                  </div>
+
+                  <div class="sidebar-price-row">
+                    <div class="sidebar-price">
+                      ₹ {{ property.price_per_day }} / day
+                    </div>
+
+                    <a href="{% url 'single_property' property.id %}" class="sidebar-btn">
+                      View
+                    </a>
+                  </div>
+                </div>
+
+              </div>
+              {% endfor %}
+
+            </div>
+          </div>
+
+        </div>
+
+        <div class="row gy-4 mt-4">
+
+          {% for property in more_properties %}
+          <div class="col-xl-6" data-aos="fade-up" data-aos-delay="600">
+
+            <div class="property-card-horizontal">
+
+              <div class="property-image-horizontal">
+                {% if property.images.first %}
+                  <img src="{{ property.images.first.image.url }}" class="img-fluid">
+                {% else %}
+                  <img src="https://via.placeholder.com/500x300" class="img-fluid">
+                {% endif %}
+              </div>
+
+              <div class="property-content-horizontal">
+                <h3>
+                  <a href="{% url 'single_property' property.id %}">
+                    {{ property.property_name }}
+                  </a>
+                </h3>
+
+                <div class="property-location-horizontal">
+                  <i class="bi bi-geo-alt"></i>
+                  {{ property.location }}
+                </div>
+
+                <p>{{ property.description|truncatechars:120 }}</p>
+
+                <div class="property-footer-horizontal">
+                  <div class="property-price-horizontal">
+                    ₹ {{ property.price_per_day }} / day
+                  </div>
+
+                  <a href="{% url 'single_property' property.id %}" class="btn-view-horizontal">
+                    View Details
+                  </a>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+          {% endfor %}
+
+        </div>
+
+      </div>
+
+    </section>
+      <!-- /Featured Properties Section -->
+
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials section">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <h2>What Our Guests Say</h2>
+        <p>Real experiences from travelers who booked with StayNest</p>
+      </div>
+
+      <div class="container">
+        <div class="testimonial-grid">
+
+          <!-- Testimonial 1 -->
+          <div class="testimonial-item" data-aos="zoom-in" data-aos-delay="100">
+            <div class="testimonial-card">
+              <div class="testimonial-header">
+                <div class="testimonial-image">
+                  <img src="{% static 'home_page/img/person/person-f-5.webp' %}" class="img-fluid" alt="Guest 1">
+                </div>
+                <div class="testimonial-meta">
+                  <h3>Sophia Martinez</h3>
+                  <h4>Kochi, Kerala</h4>
+                  <div class="rating">
+                    ⭐⭐⭐⭐⭐
+                  </div>
+                </div>
+              </div>
+              <div class="testimonial-body">
+                <i class="bi bi-chat-quote-fill quote-icon"></i>
+                <p>
+                  Booking through StayNest was incredibly smooth. The property was exactly
+                  as shown in the photos and the check-in process was hassle-free.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonial 2 (Featured) -->
+          <div class="testimonial-item" data-aos="zoom-in" data-aos-delay="200">
+            <div class="testimonial-card">
+              <div class="testimonial-header">
+                <div class="testimonial-image">
+                  <img src="{% static 'home_page/img/person/person-m-5.webp' %}" class="img-fluid" alt="Guest 2">
+                </div>
+                <div class="testimonial-meta">
+                  <h3>Alexander Wright</h3>
+                  <h4>Bangalore</h4>
+                  <div class="rating">
+                    ⭐⭐⭐⭐⭐
+                  </div>
+                </div>
+              </div>
+              <div class="testimonial-body">
+                <i class="bi bi-chat-quote-fill quote-icon"></i>
+                <p>
+                  I loved the secure payment system and instant booking confirmation.
+                  StayNest made my weekend getaway completely stress-free.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonial 3 -->
+          <div class="testimonial-item" data-aos="zoom-in" data-aos-delay="300">
+            <div class="testimonial-card">
+              <div class="testimonial-header">
+                <div class="testimonial-image">
+                  <img src="{% static 'home_page/img/person/person-f-6.webp' %}" class="img-fluid" alt="Guest 3">
+                </div>
+                <div class="testimonial-meta">
+                  <h3>Isabella Kim</h3>
+                  <h4>Hyderabad</h4>
+                  <div class="rating">
+                    ⭐⭐⭐⭐⭐
+                  </div>
+                </div>
+              </div>
+              <div class="testimonial-body">
+                <i class="bi bi-chat-quote-fill quote-icon"></i>
+                <p>
+                  The host was very responsive and the stay was comfortable.
+                  Highly recommend StayNest for safe and verified properties.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonial 4 -->
+          <div class="testimonial-item" data-aos="zoom-in" data-aos-delay="400">
+            <div class="testimonial-card">
+              <div class="testimonial-header">
+                <div class="testimonial-image">
+                  <img src="{% static 'home_page/img/person/person-m-6.webp' %}" class="img-fluid" alt="Guest 4">
+                </div>
+                <div class="testimonial-meta">
+                  <h3>James Cooper</h3>
+                  <h4>Chennai</h4>
+                  <div class="rating">
+                    ⭐⭐⭐⭐⭐
+                  </div>
+                </div>
+              </div>
+              <div class="testimonial-body">
+                <i class="bi bi-chat-quote-fill quote-icon"></i>
+                <p>
+                  From search to payment, everything was seamless.
+                  StayNest is now my go-to platform for booking stays.
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+
+
+    <!--    why  us -->
+    <section id="why-us" class="why-us section py-5">
+
+      <div class="container text-center mb-5">
+        <h2 class="fw-bold text-staynest">Why Choose StayNest?</h2>
+        <p class="text-muted">Comfortable stays. Secure bookings. Trusted hosts.</p>
+      </div>
+
+      <div class="container">
+        <div class="row g-4">
+
+          <!-- Feature 1 -->
+          <div class="col-md-4">
+            <div class="feature-card text-center p-4 shadow-sm">
+              <div class="icon mb-3">
+                <i class="bi bi-shield-check"></i>
+              </div>
+              <h5>Secure Payments</h5>
+              <p>Safe and encrypted transactions with instant confirmation.</p>
+            </div>
+          </div>
+
+          <!-- Feature 2 -->
+          <div class="col-md-4">
+            <div class="feature-card text-center p-4 shadow-sm">
+              <div class="icon mb-3">
+                <i class="bi bi-house-check"></i>
+              </div>
+              <h5>Verified Properties</h5>
+              <p>Every listing is reviewed for quality and authenticity.</p>
+            </div>
+          </div>
+
+          <!-- Feature 3 -->
+          <div class="col-md-4">
+            <div class="feature-card text-center p-4 shadow-sm">
+              <div class="icon mb-3">
+                <i class="bi bi-headset"></i>
+              </div>
+              <h5>24/7 Support</h5>
+              <p>Our team is always ready to assist you anytime.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+
+
+    <!-- Call To Action Section -->
+    <section class="call-to-action-1 call-to-action section" id="call-to-action">
+      <div class="cta-bg" style="background-image: url('{% static 'home_page/img/real-estate/showcase-3.webp' %}');"></div>
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row justify-content-center">
+          <div class="col-xl-6 col-lg-8">
+
+            <div class="cta-content text-center">
+
+              <h2>Ready to Book Your Perfect Stay?</h2>
+
+              <p>
+                Discover verified homes, apartments, and vacation stays across top destinations.
+                Safe payments, instant booking, and 24/7 support — all in one place.
+              </p>
+
+              <div class="cta-buttons mt-4">
+                <a href="{% url 'all_properties' %}" class="btn btn-primary px-4">
+                  Explore Stays
+                </a>
+
+                <a href="{% url 'contact_page' %}" class="btn btn-outline-dark px-4 ms-2">
+                  Contact Support
+                </a>
+              </div>
+
+              <div class="cta-features mt-4 d-flex justify-content-center gap-4 flex-wrap">
+
+                <div class="feature-item">
+                  <i class="bi bi-shield-check"></i>
+                  <span>Secure Payments</span>
+                </div>
+
+                <div class="feature-item">
+                  <i class="bi bi-clock-history"></i>
+                  <span>Instant Booking</span>
+                </div>
+
+                <div class="feature-item">
+                  <i class="bi bi-star-fill"></i>
+                  <span>Verified Stays</span>
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+      <!-- /Call To Action Section -->
+
+
+  </main>
+    {% endblock %}
+
+    <footer id="footer" class="footer accent-background mb-0">
+      <div class="container footer-top">
+        <div class="row gy-4">
+
+          <!-- ABOUT -->
+          <div class="col-lg-4 col-md-12 footer-about">
+            <a href="{% url 'home' %}" class="logo d-flex align-items-center">
+              <span class="sitename">StayNest</span>
+            </a>
+
+            <p>
+              StayNest is your trusted platform for booking verified homes,
+              apartments, and vacation stays. Secure payments, instant booking,
+              and comfortable experiences — all in one place.
+            </p>
+
+            <div class="social-links d-flex mt-4">
+              <a href="#"><i class="bi bi-facebook"></i></a>
+              <a href="#"><i class="bi bi-instagram"></i></a>
+              <a href="#"><i class="bi bi-twitter-x"></i></a>
+              <a href="#"><i class="bi bi-linkedin"></i></a>
+            </div>
+          </div>
+
+          <!-- QUICK LINKS -->
+          <div class="col-lg-2 col-6 footer-links">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="{% url 'home' %}">Home</a></li>
+              <li><a href="{% url 'all_properties' %}">Explore Stays</a></li>
+              <li><a href="{% url 'contact_page' %}">Contact</a></li>
+              <li><a href="#">Terms & Conditions</a></li>
+              <li><a href="#">Privacy Policy</a></li>
+            </ul>
+          </div>
+
+          <!-- FOR USERS -->
+          <div class="col-lg-3 col-6 footer-links">
+            <h4>For Users</h4>
+            <ul>
+              <li><a href="{% url 'signin_signup' %}">Login / Register</a></li>
+              {% if request.session.Role == "customer" %}
+              <li><a href="{% url 'display_saved_properties' %}">Saved Properties</a></li>
+              {% endif %}
+              <li><a href="{% url 'my_bookings' %}">My Bookings</a></li>
+              <li><a href="#">Become a Host</a></li>
+            </ul>
+          </div>
+
+          <!-- CONTACT -->
+          <div class="col-lg-3 col-md-12 footer-contact text-md-start">
+            <h4>Contact Us</h4>
+
+            <p>Kochi, Kerala</p>
+            <p>India</p>
+
+            <p class="mt-3">
+              <strong>Phone:</strong>
+              <span>+91 98765 43210</span>
+            </p>
+
+            <p>
+              <strong>Email:</strong>
+              <span>support@staynest.com</span>
+            </p>
+
+            <p class="mt-4">
+              © <span>Copyright</span>
+              <strong class="px-1 sitename">StayNest</strong>
+              <span>All Rights Reserved</span>
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- COPYRIGHT -->
+<!--      <div class="container copyright text-center mt-4">-->
+<!--        <p>-->
+<!--          © <span>Copyright</span>-->
+<!--          <strong class="px-1 sitename">StayNest</strong>-->
+<!--          <span>All Rights Reserved</span>-->
+<!--        </p>-->
+<!--      </div>-->
+
+    </footer>
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  <!-- Vendor JS Files -->
+  <script src="{% static 'home_page/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+  <script src="{% static 'home_page/vendor/php-email-form/validate.js' %}"></script>
+  <script src="{% static 'home_page/vendor/aos/aos.js' %}"></script>
+  <script src="{% static 'home_page/vendor/purecounter/purecounter_vanilla.js' %}"></script>
+  <script src="{% static 'home_page/vendor/swiper/swiper-bundle.min.js' %}"></script>
+
+  <!-- Main JS File -->
+  <script src="{% static 'home_page/js/main.js' %}"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+<script>
+  const nav = document.querySelector('.site-nav');
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 80) {
+      nav.classList.add('sticky');
+    } else {
+      nav.classList.remove('sticky');
+    }
+  });
+</script>
+
+
+<script>
+// Mobile menu toggle
+const burger = document.querySelector('.js-menu-toggle');
+const menu = document.querySelector('.site-menu');
+
+burger.addEventListener('click', function (e) {
+e.preventDefault();
+menu.classList.toggle('open');
+});
+
+// Mobile dropdown toggle
+document.querySelectorAll('.site-menu .has-children > a')
+.forEach(link => {
+  link.addEventListener('click', function (e) {
+    if (window.innerWidth <= 991) {
+      e.preventDefault();
+      this.parentElement.classList.toggle('open');
+    }
+  });
+});
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const burger = document.querySelector(".js-menu-toggle");
+  const mobileMenu = document.querySelector(".site-mobile-menu");
+  const mobileMenuBody = document.querySelector(".site-mobile-menu-body");
+  const closeBtn = document.querySelector(".js-menu-close");
+
+  // 1. Clone desktop menu into mobile menu
+  const desktopMenu = document.querySelector(".js-clone-nav");
+  if (desktopMenu && mobileMenuBody) {
+    const clonedMenu = desktopMenu.cloneNode(true);
+    clonedMenu.classList.remove("js-clone-nav");
+    mobileMenuBody.appendChild(clonedMenu);
+  }
+
+  // 2. Open mobile menu
+  burger?.addEventListener("click", function (e) {
+    e.preventDefault();
+    mobileMenu.classList.add("active");
+    document.body.style.overflow = "hidden";
+  });
+
+  // 3. Close mobile menu
+  closeBtn?.addEventListener("click", function () {
+    mobileMenu.classList.remove("active");
+    document.body.style.overflow = "";
+  });
+
+  // 4. Mobile submenu toggle
+  mobileMenuBody.addEventListener("click", function (e) {
+    const parent = e.target.closest(".has-children > a");
+    if (!parent) return;
+
+    e.preventDefault();
+    parent.parentElement.classList.toggle("open");
+  });
+
+});
+</script>
+
+<!--script for date-->
+<script>
+  const today = new Date().toISOString().split("T")[0];
+  document.getElementById("checkin-date").setAttribute("min", today);
+  document.getElementById("checkout-date").setAttribute("min", today);
+</script>
+<script>
+  const checkin = document.getElementById("checkin-date");
+  const checkout = document.getElementById("checkout-date");
+
+  checkin.addEventListener("change", function() {
+      checkout.min = this.value;
+  });
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

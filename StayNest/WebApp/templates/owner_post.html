@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+{% extends 'owner_dashboard.html' %}
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Property | StayNest</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Leaflet -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+    <style>
+        body {
+            background: #f4f6fb;
+        }
+
+        .form-wrapper {
+            background: #fff;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.08);
+        }
+
+        .page-title {
+            color: #00204a;
+            font-weight: 700;
+        }
+
+        .form-control, .form-select {
+            border-radius: 10px;
+        }
+
+        .form-check-input:checked {
+            background-color: #00204a;
+            border-color: #435ebe;
+        }
+
+        .btn-primary {
+            background-color: #d1d5db;
+            color: #0f172a;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 10px;
+        }
+
+        .btn-primary:hover {
+            background-color: #00204a;
+            color: #f8fafc;
+        }
+
+        #map {
+            height: 300px;
+            border-radius: 15px;
+        }
+
+        .section-title {
+            color: #435ebe;
+            font-weight: 600;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container py-5">
+    <div class="form-wrapper">
+
+        <h3 class="page-title mb-4">Add New Property</h3>
+
+        <form enctype="multipart/form-data" method="post" action="{% url 'add_property' %}">
+            {% csrf_token %}
+            <!-- BASIC -->
+            <div class="row">
+                <div class="col-12 mb-2">
+                    <div class="form-group">
+                        <label for="first-name-vertical" class="mb-2">Property Name</label>
+                        <input type="text" id="first-name-vertical" class="form-control" name="property_name" placeholder="Property Name">
+                    </div>
+                </div>
+                <div class="col-12 mb-2 mt-3">
+                    <div class="form-group">
+                        <label for="category" class="mb-2">Category</label>
+                        <select class="form-control" id="category" name="product_category" onchange="toggleCategoryFields()">
+                          <option>Select Category</option>
+                              {% for i in categories %}
+                                <option value="{{ i.Category }}">{{ i.Category }}</option>
+                              {% endfor %}
+                        </select>
+                    </div>
+                </div>
+                <div class="col-12 mb-2 mt-3">
+                    <div class="form-group">
+                        <label for="email-id-vertical" class="mb-2">Description</label>
+                        <textarea id="description-vertical" class="form-control" name="description" placeholder="Description"></textarea>
+                    </div>
+                </div>
+                <div class="col-12 mb-2 mt-3">
+                    <div class="form-group">
+                        <label for="contact-id-vertical" class="mb-2">Contact Number</label>
+                        <input id="contact-id-vertical" class="form-control" name="contact" placeholder="Contact Number" type="number">
+                    </div>
+                </div>
+                <!-- HOUSE -->
+                <div class="col-12 mb-2" id="houseFields" style="display:none;">
+                  <div class="form-group">
+                    <label class="mb-2 mt-3">No. of Floors</label>
+                    <input type="number" name="floors" class="form-control">
+                  </div>
+                  <div class="form-group">
+                    <label class="mb-2">No. of Rooms</label>
+                    <input type="number" name="rooms" class="form-control">
+                  </div>
+                  <div class="form-group">
+                    <label class="mb-2 mt-3">Guest Allowed</label>
+                    <input type="number" name="guest" class="form-control">
+                  </div>
+                  <div class="form-group">
+                    <label class="mb-2 mt-3">Kitchen Available</label>
+                    <select name="kitchen" class="form-control">
+                      <option value="">Select</option>
+                      <option value="yes">Yes</option>
+                      <option value="no">No</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="mb-2 mt-3">Garden Available</label>
+                    <select name="garden" class="form-control">
+                      <option value="">Select</option>
+                      <option value="yes">Yes</option>
+                      <option value="no">No</option>
+                    </select>
+                  </div>
+                </div>
+
+<!--                villa field -->
+                <div class="col-12 mb-2" id="villaFields" style="display:none;">
+                  <div class="form-group">
+                    <label class="mb-2 mt-3">No. of Floors</label>
+                    <input type="number" name="floors" class="form-control">
+                  </div>
+                  <div class="form-group">
+                    <label class="mb-2">No. of Rooms</label>
+                    <input type="number" name="rooms" class="form-control">
+                  </div>
+                  <div class="form-group">
+                    <label class="mb-2 mt-3">Guest Allowed</label>
+                    <input type="number" name="guest" class="form-control">
+                  </div>
+                  <div class="form-group">
+                    <label class="mb-2 mt-3">Kitchen Available</label>
+                    <select name="kitchen" class="form-control">
+                      <option value="">Select</option>
+                      <option value="yes">Yes</option>
+                      <option value="no">No</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="mb-2 mt-3">Garden Available</label>
+                    <select name="garden" class="form-control">
+                      <option value="">Select</option>
+                      <option value="yes">Yes</option>
+                      <option value="no">No</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- APARTMENT -->
+                <div class="col-12 mb-2 mt-3" id="apartmentFields" style="display:none;">
+                  <div class="form-group">
+                    <label class="mb-2">Floor Number</label>
+                    <input type="number" name="floor_number" class="form-control">
+                  </div>
+                  <div class="form-group">
+                    <label class="mb-2 mt-3">Room Number</label>
+                    <input type="number" name="room_number" class="form-control">
+                  </div>
+                  <div class="form-group">
+                    <label class="mb-2 mt-3">Guest Allowed</label>
+                    <input type="number" name="guest_number" class="form-control">
+                  </div>
+                  <div class="form-group">
+                    <label class="mb-2 mt-3">Kitchen Available</label>
+                    <select name="kitchen_apart" class="form-control">
+                      <option value="">Select</option>
+                      <option value="yes">Yes</option>
+                      <option value="no">No</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="mb-2 mt-3">Lift Available</label>
+                    <select name="lift" class="form-control">
+                      <option value="">Select</option>
+                      <option value="yes">Yes</option>
+                      <option value="no">No</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- warehouse -->
+                <div id="warehouseFields" style="display:none;">
+                    <!-- warehouse inputs here -->
+                    <div class="form-group">
+                        <label class="mb-2 mt-3">Warehouse type</label>
+                        <input type="text" name="warehouse_type" class="form-control">
+                    </div>
+                    <div class="form-group">
+                       <label class="mb-2 mt-3">Warehouse area</label>
+                       <input type="number" name="warehouse_area" class="form-control">
+                    </div>
+                </div>
+
+                <div class="col-12 mb-2">
+                    <div class="form-group">
+                        <label for="email-id-vertical" class="mb-2 mt-3">Additional Features</label>
+                        <textarea id="email-id-vertical" class="form-control" name="features" placeholder="Additional Features"></textarea>
+                    </div>
+                </div>
+                <div class="col-12 mb-2">
+                    <div class="form-group">
+                        <label for="price-vertical" class="mb-2 mt-3">Price per day</label>
+                        <input type="number" id="price-vertical" class="form-control" name="price_day" placeholder="Price">
+                    </div>
+                </div>
+                <div class="col-12 mb-2">
+                    <div class="form-group">
+                        <label for="month-vertical" class="mb-2 mt-3">Price per month</label>
+                        <input type="number" id="month-vertical" class="form-control" name="price_month" placeholder="Price">
+                    </div>
+                </div>
+                <div class="form-group">
+                  <label class="mb-2 mt-3">Amenities</label>
+                  <div class="row">
+                    <div class="col-md-4">
+                      <div class="form-check">
+                        <input class="form-check-input"
+                               type="checkbox"
+                               name="amenities"
+                               value="WiFi">
+                        <label class="form-check-label">WiFi</label>
+                      </div>
+                    </div>
+                    <div class="col-md-4">
+                      <div class="form-check">
+                        <input class="form-check-input"
+                               type="checkbox"
+                               name="amenities"
+                               value="Parking">
+                        <label class="form-check-label">Parking</label>
+                      </div>
+                    </div>
+                    <div class="col-md-4">
+                      <div class="form-check">
+                        <input class="form-check-input"
+                               type="checkbox"
+                               name="amenities"
+                               value="Swimming Pool">
+                        <label class="form-check-label">Swimming Pool</label>
+                      </div>
+                    </div>
+                    <div class="col-md-4">
+                      <div class="form-check">
+                        <input class="form-check-input"
+                               type="checkbox"
+                               name="amenities"
+                               value="Security">
+                        <label class="form-check-label">Security</label>
+                      </div>
+                    </div>
+                    <div class="col-md-4">
+                      <div class="form-check">
+                    <input class="form-check-input"
+                           type="checkbox"
+                           name="amenities"
+                           value="City View">
+                     <label class="form-check-label">City View</label>
+                     </div>
+                    </div>
+                    <div class="col-md-4">
+                      <div class="form-check">
+                    <input class="form-check-input"
+                           type="checkbox"
+                           name="amenities"
+                           value="Beach View">
+                    <label class="form-check-label">Beach View</label>
+                  </div>
+                    </div>
+                    <div class="col-md-4">
+                      <div class="form-check">
+                    <input class="form-check-input"
+                           type="checkbox"
+                           name="amenities"
+                           value="Mountain View">
+                    <label class="form-check-label">Mountain View</label>
+                    </div>
+                    </div>
+                    <div class="col-md-4">
+                      <div class="form-check">
+                    <input class="form-check-input"
+                           type="checkbox"
+                           name="amenities"
+                           value="BBQ Area">
+                    <label class="form-check-label">BBQ Area</label>
+                    </div>
+                    </div>
+                    <div class="col-md-4">
+                    <div class="form-check">
+                     <input class="form-check-input"
+                           type="checkbox"
+                           name="amenities"
+                           value="Lake View">
+                     <label class="form-check-label">Lake View</label>
+                     </div>
+                    </div>
+                  </div>
+                </div>
+                <!--  Location input    -->
+                <div class="col-12 mb-2">
+                  <div class="form-group">
+                    <label for="location-input" class="mb-2 mt-3">Location</label>
+                    <div class="input-group">
+                      <input type="text" id="location-input" class="form-control" name="location" placeholder="Property Location">
+                        <button type="button" class="btn btn-primary" onclick="searchLocation()">Find on Map</button>
+                    </div>
+
+                  </div>
+                </div>
+                <div class="mb-4">
+                  <label class="form-label">Select Exact Location</label>
+                  <div id="map"></div>
+                </div>
+                <input type="hidden" name="latitude" id="latitude">
+                <input type="hidden" name="longitude" id="longitude">
+
+                <div class="col-md-12 mb-4">
+                     <label class="form-label mb-2">Upload Images</label>
+                    <fieldset>
+                        <div class="input-group">
+                            <input type="file" name="images" multiple accept="image/*" class="form-control" id="inputGroupFile04" aria-describedby="inputGroupFileAddon04" aria-label="Upload">
+                            <button class="btn btn-primary" type="button" id="inputGroupFileAddon04">Upload</button>
+                        </div>
+                    </fieldset>
+                </div>
+
+                <div class="col-12 d-flex justify-content-end">
+                    <button type="submit" class="btn btn-primary me-1 mb-1">Submit</button>
+                    <button type="reset" class="btn btn-light-secondary me-1 mb-1">Reset</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+<!-- SCRIPTS -->
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<!--  location script   -->
+<script>
+  var map = L.map('map').setView([20.5937, 78.9629], 5);
+  var marker = null;
+
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© OpenStreetMap'
+  }).addTo(map);
+
+  // Search location (INPUT → MAP)
+  function searchLocation() {
+    var place = document.getElementById("location-input").value;
+
+    if (!place) {
+      alert("Please enter a location");
+      return;
+    }
+
+    fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(place)}`)
+      .then(res => res.json())
+      .then(data => {
+        if (data.length === 0) {
+          alert("Location not found");
+          return;
+        }
+
+        var lat = data[0].lat;
+        var lng = data[0].lon;
+
+        map.setView([lat, lng], 14);
+
+        if (marker) {
+          marker.setLatLng([lat, lng]);
+        } else {
+          marker = L.marker([lat, lng], { draggable: true }).addTo(map);
+          marker.on('dragend', updateFromMarker);
+        }
+
+        updateLatLng(lat, lng);
+      });
+  }
+
+  // Click on map (MAP → INPUT)
+  map.on('click', function(e) {
+    if (marker) {
+      marker.setLatLng(e.latlng);
+    } else {
+      marker = L.marker(e.latlng, { draggable: true }).addTo(map);
+      marker.on('dragend', updateFromMarker);
+    }
+
+    updateLatLng(e.latlng.lat, e.latlng.lng);
+    reverseGeocode(e.latlng.lat, e.latlng.lng);
+  });
+
+  // Drag marker (MAP → INPUT)
+  function updateFromMarker() {
+    var pos = marker.getLatLng();
+    updateLatLng(pos.lat, pos.lng);
+    reverseGeocode(pos.lat, pos.lng);
+  }
+
+  // Save lat/lng
+  function updateLatLng(lat, lng) {
+    document.getElementById("latitude").value = lat;
+    document.getElementById("longitude").value = lng;
+  }
+
+  // Reverse Geocoding (lat/lng → input)
+  function reverseGeocode(lat, lng) {
+    fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}`)
+      .then(res => res.json())
+      .then(data => {
+        if (data && data.display_name) {
+          document.getElementById("location-input").value = data.display_name;
+        }
+      });
+  }
+</script>
+
+<!--  input box script  -->
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+      const categorySelect = document.getElementById("category");
+
+      categorySelect.addEventListener("change", function () {
+
+        hideAll(); // reset
+
+        const value = this.value.toLowerCase().trim();
+        console.log("Selected:", value);
+
+        if (value === "house") {
+          document.getElementById("houseFields").style.display = "block";
+        }
+        else if (value === "apartment") {
+          document.getElementById("apartmentFields").style.display = "block";
+        }
+        else if (value === "villa") {
+          document.getElementById("villaFields").style.display = "block";
+        }
+        else if (value === "warehouse") {
+          document.getElementById("warehouseFields").style.display = "block";
+        }
+      });
+
+    });
+
+    function hideAll() {
+      const house = document.getElementById("houseFields");
+      const villa = document.getElementById("villaFields");
+      const apartment = document.getElementById("apartmentFields");
+      const warehouse = document.getElementById("warehouseFields");
+
+      if (house) house.style.display = "none";
+      if (villa) villa.style.display = "none";
+      if (apartment) apartment.style.display = "none";
+      if (warehouse) warehouse.style.display = "none";
+    }
+</script>
+
+<script>
+const fileInput = document.getElementById("inputGroupFile04");
+const button = document.getElementById("inputGroupFileAddon04");
+
+button.addEventListener("click", function() {
+    fileInput.click();
+});
+
+fileInput.addEventListener("change", function() {
+    if (fileInput.files.length > 0) {
+        button.textContent = fileInput.files.length + " Images Selected";
+    }
+});
+</script>
+
+</body>
+</html>
+{% endblock %}

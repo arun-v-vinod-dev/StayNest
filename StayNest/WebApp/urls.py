@@ -1,0 +1,33 @@
+from django.urls import path
+from WebApp import views
+
+urlpatterns = [
+    path('', views.home_page, name="home"),
+    path('signin_signup/', views.signin_signup, name="signin_signup"),
+    path('user_register/', views.user_registration, name="user_register"),
+    path('user_login/', views.user_login, name="user_login"),
+    path('user_logot/', views.user_logout, name="user_logout"),
+    path('add_property/', views.add_property, name="add_property"),
+    path("my-properties/", views.my_properties, name="my_properties"),
+    path("delete-property/<int:pk>/", views.delete_property, name="delete_property"),
+    path("edit-property/<int:pk>/", views.edit_property, name="edit_property"),
+    path("dashboard/", views.dashboard, name="dashboard"),
+    path("all_properties/", views.all_properties, name="all_properties"),
+    path("single_property/<int:pk>/", views.single_property, name="single_property"),
+    path("filter_property/", views.filter_property, name="filter_property"),
+    path("create_booking/<int:pk>/", views.create_booking, name="create_booking"),
+    path("payment_success/", views.payment_success, name="payment_success"),
+    path("my_bookings/", views.my_bookings, name="my_bookings"),
+    path("cancel_booking/<int:pk>/", views.cancel_booking, name="cancel_booking"),
+    path("property_booked/", views.property_booked, name="property_booked"),
+    path("save_property/<int:pk>/", views.save_property, name="save_property"),
+    path("display_saved_properties/", views.display_saved_properties, name="display_saved_properties"),
+    path("send_enquiry/<int:pk>/", views.send_enquiry, name="send_enquiry"),
+    path("owner_enquiries/", views.owner_enquiries, name="owner_enquiries"),
+    path("respond_enquiry/<int:pk>/", views.respond_enquiry, name="respond_enquiry"),
+    path("customer_enquiries/", views.customer_enquiries, name="customer_enquiries"),
+    path("contact_page/", views.contact_page, name="contact_page"),
+    path("contact_save/", views.contact_save, name="contact_save"),
+    path("property_status_available/<int:pk>/", views.property_status_available, name="property_status_available"),
+    path("about_page/", views.about_page, name="about_page"),
+]

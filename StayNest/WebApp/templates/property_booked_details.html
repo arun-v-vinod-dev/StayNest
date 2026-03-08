@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+{% extends "owner_dashboard.html" %}
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<style>
+  .custom-table th{
+    background-color: #00204a !important;
+    color: #f8fafc !important;
+    padding: 20px !important;
+  }
+
+  table{
+    border-color: #00204a !important;
+  }
+</style>
+<body>
+<div class="container mt-4">
+    <h3 class="mb-4" style="color: #00204a;">Property Bookings</h3>
+    {% if bookings %}
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped">
+            <thead class="custom-table">
+                <tr>
+                    <th>Property</th>
+                    <th>Customer</th>
+                    <th>Check-in</th>
+                    <th>Check-out</th>
+                    <th>Total Days</th>
+                    <th>Total Amount</th>
+                    <th>Status</th>
+<!--                    <th>Refund</th>-->
+                </tr>
+            </thead>
+            <tbody>
+                {% for booking in bookings %}
+                <tr>
+                    <td>
+                        {{ booking.property.property_name }} <br>
+                        <small class="text-muted">
+                            {{ booking.property.location }}
+                        </small>
+                    </td>
+                    <td>
+                        {{ booking.user.Username }} <br>
+                        <small>{{ booking.user.Email }}</small>
+                    </td>
+                    <td>{{ booking.checkin }}</td>
+                    <td>{{ booking.checkout }}</td>
+                    <td>{{ booking.total_days }}</td>
+                    <td>₹ {{ booking.total_amount }}</td>
+
+                    <td>
+                        {% if booking.payment_status == "Paid" %}
+                            <span class="badge bg-success">Paid</span>
+                        {% elif booking.payment_status == "Cancelled" %}
+                            <span class="badge bg-danger">Cancelled</span>
+                        {% else %}
+                            <span class="badge bg-warning text-dark">
+                                {{ booking.payment_status }}
+                            </span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        <div class="alert alert-info">
+            No bookings yet.
+        </div>
+    {% endif %}
+</div>
+</body>
+</html>
+{% endblock %}

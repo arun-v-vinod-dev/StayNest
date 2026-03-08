@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+{% extends "owner_dashboard.html" %}
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My-Booking|StayNest</title>
+</head>
+<body>
+<div class="container mt-3 pt-3">
+    <h2 class="mb-4">My Bookings</h2>
+
+    {% if bookings %}
+        <div class="row">
+            {% for booking in bookings %}
+            <div class="col-lg-6 mb-4">
+                <div class="card shadow-sm border-0 rounded-4">
+
+                    <!-- Property Image -->
+                    {% if booking.property.images.first %}
+                        <img src="{{ booking.property.images.first.image.url }}"
+                             class="card-img-top"
+                             style="height:220px; object-fit:cover; border-top-left-radius:20px; border-top-right-radius:20px;">
+                    {% endif %}
+
+                    <div class="card-body">
+                        <h5>{{ booking.property.property_name }}</h5>
+
+                        <p class="text-muted mb-1">
+                            <i class="bi bi-geo-alt"></i>
+                            {{ booking.property.location }}
+                        </p>
+
+                        <hr>
+
+                        <p><strong>Check-in:</strong> {{ booking.checkin }}</p>
+                        <p><strong>Check-out:</strong> {{ booking.checkout }}</p>
+                        <p><strong>Total Days:</strong> {{ booking.total_days }}</p>
+                        <p><strong>Total Amount:</strong> ₹ {{ booking.total_amount }}</p>
+
+                        <p>
+                            <strong>Status:</strong>
+                            {% if booking.payment_status == "Paid" %}
+                                <span class="badge bg-success">Paid</span>
+                            {% else %}
+                                <span class="badge bg-warning text-dark">
+                                    {{ booking.payment_status }}
+                                </span>
+                            {% endif %}
+                        </p>
+
+                        <!-- Optional Cancel Button -->
+                        {% if booking.payment_status == "Paid" %}
+                            <a href="{% url 'cancel_booking' booking.id %}"
+                               class="btn btn-danger btn-sm p-2 rounded-4">
+                               Cancel Booking
+                            </a>
+                        {% endif %}
+
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-info">
+            You have no bookings yet.
+        </div>
+    {% endif %}
+</div>
+</body>
+</html>
+{% endblock %}

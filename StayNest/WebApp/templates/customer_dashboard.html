@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Customer Dashboard | StayNest</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body {
+            background: #f4f6fa;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .sidebar {
+            width: 250px;
+            background: #00204a;
+            height: 100vh;
+            position: fixed;
+            padding: 30px 20px;
+            color: white;
+        }
+
+        .sidebar h4 {
+            font-weight: 600;
+            margin-bottom: 40px;
+        }
+
+        .sidebar a {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            border-radius: 10px;
+            transition: 0.3s;
+            margin-bottom: 10px;
+        }
+
+        .sidebar a i {
+            margin-right: 12px;
+            font-size: 16px;
+        }
+
+        .sidebar a:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateX(5px);
+        }
+
+        .main-content {
+            margin-left: 260px;
+            padding: 40px;
+        }
+
+        .dashboard-title {
+            color: #00204a;
+            font-weight: 700;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            transition: 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(67, 94, 190, 0.2);
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            background: #00204a;
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .quick-action {
+            background-color: #d1d5db;
+            color: #0f172a;
+            border-color: #d1d5db;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            transition: 0.3s;
+            text-decoration: none;
+            display: block;
+        }
+
+        .quick-action:hover {
+            background-color: #00204a;
+            color: #f8fafc;
+            border-color: #00204a;
+            transform: scale(1.03);
+        }
+
+        .recent-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+{% if new_reply %}
+<div class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
+    <strong>New Response!</strong>
+    Owner has replied to your enquiry for
+    <strong>{{ new_reply.property.property_name }}</strong>.
+
+    <a href="{% url 'customer_enquiries' %}" class="ms-2 text-decoration-underline">
+        View Reply
+    </a>
+
+    <button type="button"
+            class="btn-close"
+            data-bs-dismiss="alert"></button>
+</div>
+{% endif %}
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <h4><i class="fa-solid fa-house"></i> StayNest</h4>
+
+    <a href="{% url 'dashboard' %}"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+    <a href="{% url 'my_bookings' %}"><i class="fa-solid fa-calendar-check"></i> My Bookings</a>
+    <a href="{% url 'display_saved_properties' %}"><i class="fa-solid fa-heart"></i> Saved Properties</a>
+    <a href="{% url 'customer_enquiries' %}"><i class="fa-solid fa-chart-line"></i> Enquiries</a>
+<!--    <a href="#"><i class="fa-solid fa-user"></i> Profile</a>-->
+    <a href="{% url 'user_logout' %}"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+</div>
+
+<!-- Main -->
+
+    <div class="main-content">
+
+    {% if request.session.Username %}
+    <h3 class="dashboard-title mb-4">
+        <i class="fa-solid fa-user"></i> Hello {{ request.session.Username }}
+    </h3>
+    {% endif %}
+
+    <!-- Stats -->
+    <div class="row g-4 mb-4 d-flex justify-content-center">
+
+        <div class="col-md-3">
+            <div class="stat-card d-flex align-items-center">
+                <div class="stat-icon me-3">
+                    <i class="fa-solid fa-calendar-check"></i>
+                </div>
+                <div>
+                    <h6>Total Bookings</h6>
+                    <h4>{{ total_bookings }}</h4>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="stat-card d-flex align-items-center">
+                <div class="stat-icon me-3">
+                    <i class="fa-solid fa-clock"></i>
+                </div>
+                <div>
+                    <h6>Upcoming Stays</h6>
+                    <h4>{{ total_upcoming }}</h4>
+                </div>
+            </div>
+        </div>
+
+<!--        <div class="col-md-3">-->
+<!--            <div class="stat-card d-flex align-items-center">-->
+<!--                <div class="stat-icon me-3">-->
+<!--                    <i class="fa-solid fa-heart"></i>-->
+<!--                </div>-->
+<!--                <div>-->
+<!--                    <h6>Saved Properties</h6>-->
+<!--                    <h4>{{ saved_properties }}</h4>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </div>-->
+
+        <div class="col-md-3">
+            <div class="stat-card d-flex align-items-center">
+                <div class="stat-icon me-3">
+                    <i class="fa-solid fa-chart-line"></i>
+                </div>
+                <div>
+                    <h6>Your Enquiries</h6>
+                    <h4>{{ enquiries_count }}</h4>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <a href="{% url 'home' %}" class="quick-action">
+                <i class="fa-solid fa-magnifying-glass"></i> Browse Properties
+            </a>
+        </div>
+
+        <div class="col-md-4">
+            <a href="{% url 'my_bookings' %}" class="quick-action">
+                <i class="fa-solid fa-calendar"></i> My Bookings
+            </a>
+        </div>
+
+        <div class="col-md-4">
+            <a href="{% url 'display_saved_properties' %}" class="quick-action">
+                <i class="fa-solid fa-heart"></i> Saved Properties
+            </a>
+        </div>
+    </div>
+
+    <!-- Recent Bookings -->
+    {% block content %}
+    <div class="recent-card">
+        <h5 class="mb-3">Recent Bookings</h5>
+
+        <div class="row g-3">
+            {% for booking in recent_bookings %}
+            <div class="col-md-4">
+                {% if booking.property.images.first %}
+                    <img src="{{ booking.property.images.first.image.url }}"
+                         class="card-img-top"
+                         style="height:200px; object-fit:cover; border-top-left-radius:20px; border-top-right-radius:20px;">
+                {% else %}
+                    <img src="https://via.placeholder.com/400x200"
+                         class="card-img-top"
+                         style="height:200px; object-fit:cover; border-top-left-radius:20px; border-top-right-radius:20px;">
+                {% endif %}
+                <div class="card border-0 shadow-sm rounded-4">
+                    <div class="card-body">
+                        <h6>{{ booking.property.property_name }}</h6>
+                        <p class="text-muted small">
+                            {{ booking.checkin }} - {{ booking.checkout }}
+                        </p>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <p class="text-muted">No bookings yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+    {% endblock %}
+</div>
+
+</body>
+</html>

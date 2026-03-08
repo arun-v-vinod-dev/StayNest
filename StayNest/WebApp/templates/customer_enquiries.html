@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+{% extends "owner_dashboard.html" %}
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>customer-enquiry|staynest</title>
+</head>
+<body>
+    <div class="container py-4">
+        <h3 class="fw-bold mb-4" style="color:#00204a;">
+            <i class="fa fa-comments me-2"></i>
+            My Enquiries
+        </h3>
+        <div class="row g-4">
+            {% for enquiry in enquiries %}
+            <div class="col-lg-6">
+                <div class="card shadow-sm border-0 rounded-4 h-100"
+                     style="border-left:5px solid #00204a;">
+                    <div class="card-body">
+                        <h6 class="fw-bold mb-2" style="color:#00204a;">
+                            {{ enquiry.property.property_name }}
+                        </h6>
+                        <p class="text-muted small mb-2">
+                            <i class="fa fa-clock me-1"></i>
+                            {{ enquiry.created_at|date:"d M Y, h:i A" }}
+                        </p>
+                        {% if enquiry.status == "Pending" %}
+                            <span class="badge bg-warning text-dark mb-3">
+                                Pending
+                            </span>
+                        {% else %}
+                            <span class="badge bg-success mb-3">
+                                Replied
+                            </span>
+                        {% endif %}
+                        <!-- Customer Message -->
+                        <div class="bg-light p-3 rounded-3 mb-3">
+                            <strong>Your Message:</strong><br>
+                            {{ enquiry.message }}
+                        </div>
+                        <!-- Owner Response -->
+                        {% if enquiry.owner_response %}
+                        <div class="p-3 rounded-3"
+                             style="background:#e9f2ff;border-left:4px solid #00204a;">
+                            <strong>Owner Response:</strong><br>
+                            {{ enquiry.owner_response }}
+                        </div>
+                        {% else %}
+                        <div class="p-3 rounded-3 text-muted"
+                             style="background:#f8f9fa;">
+                            Awaiting owner response...
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center text-muted py-5">
+                <i class="fa fa-inbox fa-2x mb-3"></i>
+                <p>You have not sent any enquiries yet.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>
+{% endblock %}

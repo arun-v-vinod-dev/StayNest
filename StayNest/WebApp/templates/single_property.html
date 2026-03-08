@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+{% extends 'home.html' %}
+{% load static %}
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+  <link rel="stylesheet"
+      href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+  <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.css" rel="stylesheet">
+
+  <style>
+    #property-map {
+      height: 350px;
+      width: 100%;
+      border-radius: 15px;
+    }
+</style>
+</head>
+<body>
+    <main class="main">
+
+    <!-- Page Title -->
+    <div class="page-title mb-5 pb-5">
+      <div class="container d-lg-flex justify-content-between align-items-center">
+<!--        <h1 class="mb-2 mb-lg-0">Property Details</h1>-->
+        <nav class="breadcrumbs">
+          <ol>
+<!--            <li><a href="index.html">Home</a></li>-->
+<!--            <li class="current">Property Details</li>-->
+          </ol>
+        </nav>
+      </div>
+    </div><!-- End Page Title -->
+
+    <!-- Property Details Section -->
+    <section id="property-details" class="property-details section mt-5 pt-5">
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row">
+          <div class="col-lg-7">
+
+            <!-- Property Hero Section -->
+            <div class="property-hero mb-5" data-aos="fade-up" data-aos-delay="200">
+              <div class="hero-image-container">
+                <div class="property-gallery-slider swiper init-swiper">
+                  <script type="application/json" class="swiper-config">
+                    {
+                      "loop": true,
+                      "speed": 600,
+                      "autoplay": {
+                        "delay": 5000
+                      },
+                      "navigation": {
+                        "nextEl": ".swiper-button-next",
+                        "prevEl": ".swiper-button-prev"
+                      },
+                      "thumbs": {
+                        "swiper": ".property-thumbnails-slider"
+                      }
+                    }
+                  </script>
+                  <div class="swiper-wrapper">
+                    {% for img in property.images.all %}
+                    <div class="swiper-slide">
+                      <img src="{{ img.image.url }}"
+                           class="img-fluid hero-image"
+                           alt="{{ property.property_name }}">
+                      <div class="hero-overlay">
+                        <div class="property-badge">
+                          <span class="status-badge for-rent">
+                            {{ property.category }}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                    {% empty %}
+                    <div class="swiper-slide">
+                      <img src="https://via.placeholder.com/900x500"
+                           class="img-fluid hero-image">
+                    </div>
+                    {% endfor %}
+                  </div>
+                  <div class="swiper-button-next"></div>
+                  <div class="swiper-button-prev"></div>
+                </div>
+              </div>
+
+              <div class="thumbnail-gallery mt-3">
+                <div class="property-thumbnails-slider swiper init-swiper">
+                  <script type="application/json" class="swiper-config">
+                    {
+                      "loop": true,
+                      "spaceBetween": 10,
+                      "slidesPerView": 4,
+                      "freeMode": true,
+                      "watchSlidesProgress": true,
+                      "breakpoints": {
+                        "576": {
+                          "slidesPerView": 5
+                        },
+                        "768": {
+                          "slidesPerView": 6
+                        }
+                      }
+                    }
+                  </script>
+                  <div class="swiper-wrapper">
+                    {% for img in property.images.all %}
+                    <div class="swiper-slide">
+                      <img src="{{ img.image.url }}"
+                           class="img-fluid thumbnail-img">
+                    </div>
+                    {% endfor %}
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- End Property Hero -->
+
+            <!-- Property Information -->
+            <div class="property-info mb-5" data-aos="fade-up" data-aos-delay="300">
+              <div class="property-header">
+                <h1 class="property-title">{{ property.property_name }}</h1>
+                <div class="property-meta">
+                  <span class="address"><i class="bi bi-geo-alt"></i> {{ property.location }} </span>
+<!--                  <span class="listing-id">ID: #PE-2024-0847</span>-->
+                </div>
+              </div>
+
+              <div class="pricing-section experience-badge">
+                <div class="main-price">₹ {{ property.price_per_day }}<span class="period">/day</span></div>
+                <div class="price-breakdown">
+                  {% if property.price_per_month %}
+                  <span class="deposit">
+<!--                    ₹ {{ property.price_per_month }} /month-->
+                  </span>
+                  {% endif %}
+                </div>
+              </div>
+
+              <div class="quick-stats">
+                <div class="stat-grid">
+
+                  {% if property.category == "House" %}
+
+                    <!-- Bedrooms -->
+                    <div class="stat-card">
+                      <div class="stat-icon">
+                        <i class="bi bi-door-open"></i>
+                      </div>
+                      <div class="stat-content">
+                        <span class="stat-number">{{ property.rooms|default:"-" }}</span>
+                        <span class="stat-label">Bedrooms</span>
+                      </div>
+                    </div>
+                    <div class="stat-card">
+                      <div class="stat-icon">
+                        <i class="fa-solid fa-kitchen-set"></i>
+                      </div>
+                      <div class="stat-content">
+                        <span class="stat-number">{{ property.kitchen|default:"-" }}</span>
+                        <span class="stat-label">Kitchen</span>
+                      </div>
+                    </div>
+                    <div class="stat-card">
+                      <div class="stat-icon">
+                        <i class="fa-solid fa-leaf"></i>
+                      </div>
+                      <div class="stat-content">
+                        <span class="stat-number">{{ property.garden|default:"-" }}</span>
+                        <span class="stat-label">Garden</span>
+                      </div>
+                    </div>
+
+                    <!-- Guests -->
+                    <div class="stat-card">
+                      <div class="stat-icon">
+                        <i class="bi bi-people"></i>
+                      </div>
+                      <div class="stat-content">
+                        <span class="stat-number">{{ property.guest|default:"-" }}</span>
+                        <span class="stat-label">Guests</span>
+                      </div>
+                    </div>
+
+                    <!-- Floors -->
+                    <div class="stat-card">
+                      <div class="stat-icon">
+                        <i class="bi bi-building"></i>
+                      </div>
+                      <div class="stat-content">
+                        <span class="stat-number">{{ property.floors|default:"-" }}</span>
+                        <span class="stat-label">Floors</span>
+                      </div>
+                    </div>
+
+                  {% elif property.category == "Apartment" %}
+
+                    <!-- Floor Number -->
+                    <div class="stat-card">
+                      <div class="stat-icon">
+                        <i class="bi bi-building"></i>
+                      </div>
+                      <div class="stat-content">
+                        <span class="stat-number">{{ property.floor_number|default:"-" }}</span>
+                        <span class="stat-label">Floor</span>
+                      </div>
+                    </div>
+
+                    <!-- Rooms -->
+                    <div class="stat-card">
+                      <div class="stat-icon">
+                        <i class="bi bi-door-open"></i>
+                      </div>
+                      <div class="stat-content">
+                        <span class="stat-number">{{ property.room_number|default:"-" }}</span>
+                        <span class="stat-label">Rooms</span>
+                      </div>
+                    </div>
+                    <div class="stat-card">
+                      <div class="stat-icon">
+                        <i class="fa-solid fa-kitchen-set"></i>
+                      </div>
+                      <div class="stat-content">
+                        <span class="stat-number">{{ property.kitchen_apart|default:"-" }}</span>
+                        <span class="stat-label">Kitchen</span>
+                      </div>
+                    </div>
+                    <div class="stat-card">
+                      <div class="stat-icon">
+                        <i class="fa-solid fa-elevator"></i>
+                      </div>
+                      <div class="stat-content">
+                        <span class="stat-number">{{ property.lift|default:"-" }}</span>
+                        <span class="stat-label">Lift</span>
+                      </div>
+                    </div>
+                    <!-- Guests -->
+                    <div class="stat-card">
+                      <div class="stat-icon">
+                        <i class="bi bi-people"></i>
+                      </div>
+                      <div class="stat-content">
+                        <span class="stat-number">{{ property.guest_number|default:"-" }}</span>
+                        <span class="stat-label">Guests</span>
+                      </div>
+                    </div>
+
+                  {% elif property.category == "Warehouse" %}
+
+                    <!-- Warehouse Type -->
+                    <div class="stat-card">
+                      <div class="stat-icon">
+                        <i class="bi bi-box-seam"></i>
+                      </div>
+                      <div class="stat-content">
+                        <span class="stat-number">{{ property.warehouse_type|default:"-" }}</span>
+                        <span class="stat-label">Type</span>
+                      </div>
+                    </div>
+
+                    <!-- Area -->
+                    <div class="stat-card">
+                      <div class="stat-icon">
+                        <i class="bi bi-arrows-angle-expand"></i>
+                      </div>
+                      <div class="stat-content">
+                        <span class="stat-number">{{ property.warehouse_area|default:"-" }}</span>
+                        <span class="stat-label">Sq Ft</span>
+                      </div>
+                    </div>
+
+                  {% endif %}
+
+                </div>
+              </div>
+            </div><!-- End Property Information -->
+
+            <!-- Description & Features -->
+            <div class="property-details mb-5" data-aos="fade-up" data-aos-delay="400">
+              <h3>Property Description</h3>
+              <p>{{ property.description }}</p>
+
+              <p>{{ property.features }}</p>
+
+              <div class="features-grid mt-4">
+                <div class="row">
+<!--                  <div class="col-md-6">-->
+<!--                    <h5>Additional Features</h5>-->
+<!--                    <ul class="feature-list">-->
+<!--                      <li><i class="bi bi-check2"></i> Floor-to-ceiling windows</li>-->
+<!--                      <li><i class="bi bi-check2"></i> Hardwood flooring</li>-->
+<!--                      <li><i class="bi bi-check2"></i> Gourmet kitchen</li>-->
+<!--                      <li><i class="bi bi-check2"></i> In-unit washer/dryer</li>-->
+<!--                      <li><i class="bi bi-check2"></i> Walk-in closets</li>-->
+<!--                    </ul>-->
+<!--                  </div>-->
+                  <div class="col-md-6">
+                    <h5>Building Amenities</h5>
+                    <ul class="feature-list">
+                      {% for amenity in amenities_list %}
+                      <div class="col-md-6">
+                        <li><i class="bi bi-check2"></i> {{ amenity }}</li>
+                      </div>
+                      {% endfor %}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div><!-- End Description & Features -->
+
+            <!-- Floor Plan -->
+            <div class="floor-plan-section mb-5">
+              <h3>Availability Calendar</h3>
+              <div class="floor-plan-card p-4">
+                  <div id="availability-calendar" style="min-height: 500px;"></div>
+                  <small class="text-danger mt-2 d-block">
+                    Red dates are already booked.
+                  </small>
+              </div>
+            </div><!-- End Floor Plan -->
+
+          </div>
+
+          <!-- Sidebar -->
+          <div class="col-lg-5">
+            <div class="sticky-sidebar">
+
+              <!-- Quick Actions -->
+              <div class="actions-card mb-4" data-aos="fade-up" data-aos-delay="250">
+                <div class="action-buttons">
+                  <button class="btn btn-primary btn-lg w-100 mb-3"
+                          data-toggle="modal"
+                          data-target="#bookingModal">
+                    <i class="bi bi-calendar-check"></i>
+                    Book
+                  </button>
+                  <div class="row g-2">
+                    <div class="col-6">
+                      <a href="{% url 'save_property' property.id %}" class="btn btn-outline-primary w-100">
+                        <i class="bi bi-heart"></i>
+                        Save
+                      </a>
+                    </div>
+                    <div class="col-6">
+                      <button class="btn btn-outline-primary w-100">
+                        <i class="bi bi-share"></i>
+                        Share
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- End Quick Actions -->
+
+              <!-- Agent Card -->
+              <div class="agent-card mb-4" data-aos="fade-up" data-aos-delay="350">
+                <div class="agent-header">
+<!--                  <div class="agent-avatar">-->
+<!--                    <img src="{% static 'home_page/img/person/person-f-12.webp' %}" class="img-fluid" alt="Agent Photo">-->
+<!--                    <div class="online-status"></div>-->
+<!--                  </div>-->
+                  <div class="agent-info">
+                    <h4>{{ property.owner.Username }}</h4>
+                    <p class="agent-role">Property Owner</p>
+                    <div class="agent-rating">
+                      <div class="stars">
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                      </div>
+                      <span class="rating-text">5.0 (127 reviews)</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="agent-contact">
+                  <div class="contact-item">
+                    <i class="bi bi-telephone field-icon"></i>
+                    <span>{{ property.mobile }}</span>
+                  </div>
+                  <div class="contact-item">
+                    <i class="bi bi-envelope field-icon"></i>
+                    <span>{{ property.owner.Email }}</span>
+                  </div>
+                </div>
+
+                <div class="agent-actions mt-3">
+<!--                  <button class="btn btn-success w-100 mb-2">-->
+<!--                    <i class="bi bi-telephone"></i>-->
+<!--                    Call Now-->
+<!--                  </button>-->
+<!--                  <button class="btn btn-outline w-100">-->
+<!--                    <i class="bi bi-chat-dots"></i>-->
+<!--                    Send Message-->
+<!--                  </button>-->
+                </div>
+              </div><!-- End Agent Card -->
+
+              <!-- Contact Form -->
+              <div class="contact-form-card mb-4" data-aos="fade-up" data-aos-delay="450">
+                <h4>For Enquiry</h4>
+               <form action="{% url 'send_enquiry' property.id %}" method="post">
+                  {% csrf_token %}
+                  <div class="row">
+                    <div class="col-12 mb-3">
+                      <input type="text" name="name" class="form-control" placeholder="Full Name" required>
+                    </div>
+                    <div class="col-12 mb-3">
+                      <input type="email" name="email" class="form-control" placeholder="Email Address" required>
+                    </div>
+                    <div class="col-12 mb-3">
+                      <input type="tel" name="phone" class="form-control" placeholder="Phone Number">
+                    </div>
+                    <div class="col-12 mb-3">
+                      <textarea name="message" class="form-control" rows="4" placeholder="Additional questions or preferred viewing times..."
+                                required></textarea>
+                    </div>
+                  </div>
+                  <button type="submit" class="btn btn-primary w-100">
+                      Send Request
+                  </button>
+                </form>
+              </div><!-- End Contact Form -->
+
+              <!-- Rental Calculator -->
+              <div class="calculator-card mb-4" data-aos="fade-up" data-aos-delay="550">
+                <h4>Rental Cost Calculator</h4>
+
+                <div class="calculator-content">
+
+                  <!-- Daily Price -->
+                  {% if property.price_per_day %}
+                  <div class="cost-item">
+                    <span class="cost-label">Price Per Day</span>
+                    <span class="cost-value">₹ {{ property.price_per_day }}</span>
+                  </div>
+                  {% endif %}
+
+                  <!-- Monthly Price -->
+<!--                  {% if property.price_per_month %}-->
+<!--                  <div class="cost-item">-->
+<!--                    <span class="cost-label">Price Per Month</span>-->
+<!--                    <span class="cost-value">₹ {{ property.price_per_month }}</span>-->
+<!--                  </div>-->
+<!--                  {% endif %}-->
+
+                  <hr>
+
+                  <!-- Date Selection -->
+                  <div class="mb-3">
+                    <label>Check-in</label>
+                    <input type="date" id="calc-checkin" class="form-control">
+                  </div>
+
+                  <div class="mb-3">
+                    <label>Check-out</label>
+                    <input type="date" id="calc-checkout" class="form-control">
+                  </div>
+
+                  <button onclick="calculateTotal()" class="btn btn-primary w-100 mb-3 p-3">
+                    Calculate Total
+                  </button>
+
+                  <!-- Total Display -->
+                  <div class="total-cost">
+                    <span class="total-label">Total Amount</span>
+                    <span class="total-value" style="color: #00204a;">₹ <span id="total-price">0</span></span>
+                  </div>
+
+                </div>
+              </div><!-- End Rental Calculator -->
+
+              <!-- Similar Properties -->
+              <div class="similar-properties" data-aos="fade-up" data-aos-delay="650">
+                <h4>Similar Properties</h4>
+                {% for item in similar_properties %}
+                <div class="similar-property-item mb-3">
+
+                  <a href="{% url 'single_property' item.id %}" class="d-flex text-decoration-none">
+
+                    {% if item.images.first %}
+                    <img src="{{ item.images.first.image.url }}"
+                         class="img-fluid"
+                         style="width:90px; height:70px; object-fit:cover; border-radius:8px;">
+                    {% else %}
+                    <img src="https://via.placeholder.com/90x70"
+                         class="img-fluid"
+                         style="border-radius:8px;">
+                    {% endif %}
+
+                    <div class="similar-info ms-3">
+                      <h6 class="mb-1 text-dark">
+                        {{ item.property_name|truncatechars:30 }}
+                      </h6>
+
+                      <p class="similar-price text-primary mb-1">
+                        ₹ {{ item.price_per_day }} / day
+                      </p>
+
+                      <p class="similar-specs text-muted mb-0">
+                        {{ item.category }} • {{ item.location|truncatechars:20 }}
+                      </p>
+                    </div>
+
+                  </a>
+
+                </div>
+                {% empty %}
+                  <p class="text-muted">No similar properties found.</p>
+                {% endfor %}
+
+              </div>
+
+            </div><!-- End Sidebar -->
+        </div>
+
+        <!-- Location Section -->
+        <div class="location-section mt-5" data-aos="fade-up" data-aos-delay="700">
+          <h3>Location &amp; Neighborhood</h3>
+          <div class="row">
+            <div class="col-lg-12">
+              <div class="map-wrapper">
+                <div id="property-map"></div>
+              </div>
+            </div>
+<!--            <div class="col-lg-4">-->
+<!--              <div class="neighborhood-info">-->
+<!--                <h5>Neighborhood Highlights</h5>-->
+<!--                <div class="poi-item">-->
+<!--                  <i class="bi bi-mortarboard field-icon"></i>-->
+<!--                  <div class="poi-content">-->
+<!--                    <span class="poi-name">Columbia University</span>-->
+<!--                    <span class="poi-distance">0.4 miles</span>-->
+<!--                  </div>-->
+<!--                </div>-->
+<!--                <div class="poi-item">-->
+<!--                  <i class="bi bi-cup-hot field-icon"></i>-->
+<!--                  <div class="poi-content">-->
+<!--                    <span class="poi-name">Local Coffee Shops</span>-->
+<!--                    <span class="poi-distance">2 min walk</span>-->
+<!--                  </div>-->
+<!--                </div>-->
+<!--                <div class="poi-item">-->
+<!--                  <i class="bi bi-tree field-icon"></i>-->
+<!--                  <div class="poi-content">-->
+<!--                    <span class="poi-name">Marcus Garvey Park</span>-->
+<!--                    <span class="poi-distance">0.3 miles</span>-->
+<!--                  </div>-->
+<!--                </div>-->
+<!--                <div class="poi-item">-->
+<!--                  <i class="bi bi-train-lightrail-front field-icon"></i>-->
+<!--                  <div class="poi-content">-->
+<!--                    <span class="poi-name">125th St Station</span>-->
+<!--                    <span class="poi-distance">0.6 miles</span>-->
+<!--                  </div>-->
+<!--                </div>-->
+<!--              </div>-->
+<!--            </div>-->
+          </div>
+        </div><!-- End Location Section -->
+
+      </div>
+
+    </section>
+
+      <!-- Booking Modal -->
+      <div class="modal fade" id="bookingModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" style="padding-right: 250px">Book This Property</h5>
+            <button type="button" class="close ml-auto" data-dismiss="modal">
+              <span>&times;</span>
+            </button>
+          </div>
+          <form method="POST" action="{% url 'create_booking' pk=property.id %}">
+            {% csrf_token %}
+            <div class="modal-body">
+              <div class="form-group">
+                <label>Check-in</label>
+                <input type="date" name="checkin" id="modal-checkin" class="form-control" required onchange="calculateModalTotal()">
+              </div>
+              <div class="form-group">
+                <label>Check-out</label>
+                <input type="date"
+                       name="checkout"
+                       id="modal-checkout"
+                       class="form-control"
+                       required
+                       onchange="calculateModalTotal()">
+              </div>
+              <hr>
+              <!-- Price Section -->
+              <div class="price-breakdown">
+                <div class="d-flex justify-content-between">
+                  <span>Price per Day</span>
+                  <span>₹ {{ property.price_per_day|default:0 }}</span>
+                </div>
+                <div class="d-flex justify-content-between">
+                  <span>Total Days</span>
+                  <span id="modal-days">0</span>
+                </div>
+                <hr>
+                <div class="d-flex justify-content-between font-weight-bold">
+                  <span>Total Amount</span>
+                  <span>₹ <span id="modal-total">0</span></span>
+                </div>
+              </div>
+            </div>
+            <!-- Price Section -->
+            <div class="modal-footer">
+              <button type="submit" class="btn btn-success w-100 p-3">
+                Proceed to Book
+              </button>
+            </div>
+
+          </form>
+
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+<!--  location  -->
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script>
+  var lat = {{ property.latitude|default:"0" }};
+  var lng = {{ property.longitude|default:"0" }};
+
+  if (lat !== 0 && lng !== 0) {
+
+    var map = L.map('property-map').setView([lat, lng], 14);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© OpenStreetMap'
+    }).addTo(map);
+
+    L.marker([lat, lng])
+      .addTo(map)
+      .bindPopup("<b>{{ property.property_name }}</b><br>{{ property.location }}")
+      .openPopup();
+
+  }
+</script>
+
+<!--price calcu-->
+<script>
+function calculateTotal() {
+
+    const checkin = new Date(document.getElementById("calc-checkin").value);
+    const checkout = new Date(document.getElementById("calc-checkout").value);
+
+    if (!checkin || !checkout || checkout <= checkin) {
+        alert("Please select valid dates");
+        return;
+    }
+
+    const timeDiff = checkout - checkin;
+    const days = timeDiff / (1000 * 3600 * 24);
+
+    const pricePerDay = {{ property.price_per_day|default:0 }};
+    const pricePerMonth = {{ property.price_per_month|default:0 }};
+
+    let total = 0;
+
+    if (pricePerDay > 0) {
+        total = days * pricePerDay;
+    } else if (pricePerMonth > 0) {
+        total = (days / 30) * pricePerMonth;
+    }
+
+    document.getElementById("total-price").innerText = total.toFixed(0);
+}
+</script>
+<script>
+function calculateModalTotal() {
+
+    var checkinValue = document.getElementById("modal-checkin").value;
+    var checkoutValue = document.getElementById("modal-checkout").value;
+
+    // Stop if either date is empty
+    if (!checkinValue || !checkoutValue) {
+        document.getElementById("modal-days").innerHTML = 0;
+        document.getElementById("modal-total").innerHTML = 0;
+        return;
+    }
+
+    var checkin = new Date(checkinValue);
+    var checkout = new Date(checkoutValue);
+
+    // Validate date
+    if (isNaN(checkin.getTime()) || isNaN(checkout.getTime())) {
+        document.getElementById("modal-days").innerHTML = 0;
+        document.getElementById("modal-total").innerHTML = 0;
+        return;
+    }
+
+    var timeDiff = checkout.getTime() - checkin.getTime();
+
+    var days = timeDiff / (1000 * 3600 * 24);
+
+    if (days <= 0) {
+        document.getElementById("modal-days").innerHTML = 0;
+        document.getElementById("modal-total").innerHTML = 0;
+        return;
+    }
+
+    var pricePerDay = {{ property.price_per_day|default:0 }};
+
+    var total = days * pricePerDay;
+
+    document.getElementById("modal-days").innerHTML = days;
+    document.getElementById("modal-total").innerHTML = total.toFixed(2);
+}
+</script>
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    var calendarEl = document.getElementById('availability-calendar');
+
+    var calendar = new FullCalendar.Calendar(calendarEl, {
+        initialView: 'dayGridMonth',
+        height: 500,
+        selectable: false,
+        events: {{ events|safe }}
+    });
+
+    calendar.render();
+});
+</script>
+</body>
+</html>
+{% endblock %}

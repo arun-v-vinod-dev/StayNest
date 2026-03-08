@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+{% extends 'Dashboard.html' %}
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Owner Details</title>
+</head>
+<body>
+    <div class="main-panel">
+        <div class="content-wrapper">
+        <div class="page-header">
+          <h3 class="page-title"> Owner Details </h3>
+
+        </div>
+        <div class="row">
+          <div class="col-lg-12 grid-margin stretch-card">
+            <div class="card">
+              <div class="card-body">
+{#                <h4 class="card-title">Basic Table</h4>#}
+                <table class="table table-hover">
+                  <thead>
+                    <tr>
+                      <th> Username </th>
+                      <th> Email Id </th>
+                      <th> Actions </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                  {% for owner in owners %}
+                    <tr>
+                      <td>{{ owner.Username }}</td>
+                      <td>{{ owner.Email }}</td>
+{#                      <td>12 May 2017</td>#}
+                      <td>
+                          {% if not owner.is_approved %}
+                          <a class="btn btn-outline-success me-3" href="{% url 'approve_owner' o_id=owner.id %}" role="button">Approve</a>
+                            {% else %}
+                              <a class="btn btn-outline-success disabled me-3" href="" role="button">Approved</a>
+                          {% endif %}
+                            <a class="btn btn-outline-danger" href="{% url 'reject_owner' o_id=owner.id %}" role="button">Reject</a>
+                      </td>
+                    </tr>
+                  {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+        </div>
+        <footer class="footer">
+            <div class="d-sm-flex justify-content-center justify-content-sm-between">
+              <span class="text-muted text-center text-sm-left d-block d-sm-inline-block">Copyright © 2025 <a href="{% url 'dashboard' %}" target="_blank" class="text-decoration-none">StayNest</a>. All rights reserved. Distributed by <a href="{% url 'dashboard' %}" target="_blank" class="text-decoration-none">StayNest</a></span>
+              <span class="float-none float-sm-right d-block mt-1 mt-sm-0 text-center">Hand-crafted & made with StayNest</span>
+            </div>
+          </footer>
+        </div>
+</body>
+</html>
+{% endblock %}
